@@ -2,7 +2,7 @@
 // The page itself is always fetched fresh when online (network first),
 // so every push to the repo reaches installed apps the next time they open.
 // Change CACHE when you want to force-refresh the offline copy of icons/fonts.
-const CACHE = 'guide-tone-2026-12-01';
+const CACHE = 'guide-tone-2026-12-01b';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
