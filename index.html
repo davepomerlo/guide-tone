@@ -18,17 +18,22 @@
 /* VOICE everyday learning tool with a jazz lead-sheet swagger
    IDEA a Real Book page: hand-lettered chord symbols, bar lines, the instrument beside it
    PICTURE the live instrument: marker chord symbol over a piano and guitar neck lit by interval colour
-   COLOUR pure white (night #111216), ink, cobalt band and guide tones, vermilion roots, gold tensions
+   COLOUR six palettes (Blue Note default): white or deep ground, gradient band, guide-tone blue, root red, gold tensions
    TYPE Kalam (songbook hand) for chord symbols, Permanent Marker logo + Schibsted Grotesk for everything else
    LAYOUT cobalt header with tabs; each view: title, instrument stage, controls, notes; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111216);--ink:light-dark(#141414,#f2f1ec);--mut:light-dark(#5b5d66,#a5a7b0);--line:light-dark(#dcdcd7,#2e3038);--pan:light-dark(#f4f3ef,#1a1b21);--blue:light-dark(#2340d8,#7a90ff);--band:light-dark(#2340d8,#18267f);--red:light-dark(#e03d18,#ff6b47);--gold:light-dark(#b07a00,#f1b81c);--on:light-dark(#fff,#0c1030);--wood:light-dark(#f1e8d8,#241e18);--fret:light-dark(#b3ab9b,#4d4a45);--str:light-dark(#7c766b,#8d8a84)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,[data-pal=bluenote]{color-scheme:light dark;--ink:light-dark(#15161a,#f1f1ee);--mut:light-dark(#585c68,#a8abb6);--line:light-dark(#dfe2ea,#2d3140);--wood:light-dark(#f1e8d8,#241e18);--fret:light-dark(#b3ab9b,#4d4a45);--str:light-dark(#7c766b,#8d8a84);--bg:light-dark(#ffffff,#0f1220);--pan:light-dark(#f1f4fc,#171b2c);--band:light-dark(#1b34bf,#121c5e);--band2:light-dark(#3a5cf0,#24379e);--blue:light-dark(#2a4de2,#88a1ff);--red:light-dark(#e2442a,#ff7259);--gold:light-dark(#c48500,#f5c445);--on:light-dark(#fff,#0b1030);--sel:light-dark(#1b34bf,#88a1ff);--selon:light-dark(#fff,#0b1030)}
+[data-pal=bossa]{--bg:light-dark(#ffffff,#0b1615);--pan:light-dark(#ecf6f4,#132321);--line:light-dark(#d7e7e4,#22403c);--band:light-dark(#0b625e,#073632);--band2:light-dark(#19a093,#0f6b63);--blue:light-dark(#0f6f9c,#6cc6ea);--red:light-dark(#ec4f3c,#ff7c69);--gold:light-dark(#c08900,#f3c64b);--on:light-dark(#fff,#04202a);--sel:light-dark(#0b625e,#6cc6ea);--selon:light-dark(#fff,#04202a)}
+[data-pal=sakura]{--bg:light-dark(#ffffff,#141019);--pan:light-dark(#fcf0f4,#221a27);--line:light-dark(#f0dbe3,#3a2a3d);--band:light-dark(#27327a,#191f4d);--band2:light-dark(#c9477c,#7c2b57);--blue:light-dark(#3346b0,#9caaff);--red:light-dark(#d6346b,#ff7ba8);--gold:light-dark(#b98400,#f2c14e);--on:light-dark(#fff,#140f2a);--sel:light-dark(#27327a,#ff9ec0);--selon:light-dark(#fff,#2a0f1d)}
+[data-pal=matcha]{--bg:light-dark(#ffffff,#0e140e);--pan:light-dark(#eef5ea,#172117);--line:light-dark(#dbe8d4,#2a3d28);--band:light-dark(#284f30,#16301b);--band2:light-dark(#5e9a42,#2f5a28);--blue:light-dark(#2865b3,#86b6f2);--red:light-dark(#de4a2c,#ff7b5d);--gold:light-dark(#b38200,#f0c24a);--on:light-dark(#fff,#0b1a2a);--sel:light-dark(#284f30,#a6d98c);--selon:light-dark(#fff,#0e1f0c)}
+[data-pal=vinyl]{--bg:light-dark(#ffffff,#160e11);--pan:light-dark(#f8f0ee,#24171b);--line:light-dark(#ecdcd7,#3d2a2f);--band:light-dark(#621733,#3a0e1d);--band2:light-dark(#c24a2e,#6e2519);--blue:light-dark(#1d63aa,#80b7f0);--red:light-dark(#d8442b,#ff7b5f);--gold:light-dark(#c08700,#f2c04a);--on:light-dark(#fff,#0e1a2b);--sel:light-dark(#621733,#ffb199);--selon:light-dark(#fff,#2b0e0a)}
+[data-pal=midnight]{color-scheme:dark;--ink:#f1f1ee;--mut:#a8abb6;--line:#2c3040;--bg:#10121a;--pan:#191c28;--band:#161927;--band2:#23415f;--blue:#5aa8ff;--red:#ff5f57;--gold:#ffc857;--on:#06121f;--sel:#5aa8ff;--selon:#06121f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-pal=midnight]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 h3{font-size:17px;margin:0 0 10px;font-weight:700}
-.top{background:var(--band);color:#fff;padding:12px max(5vw,16px) 0}
+.top{background:linear-gradient(115deg,var(--band),var(--band2));color:#fff;padding:12px max(5vw,16px) 0}
 .top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 28px}
 .logo .tag{font:600 14px/1 'Schibsted Grotesk',sans-serif;opacity:.85;margin-left:10px;letter-spacing:0;white-space:nowrap}
 .logo{font:400 34px/1 'Permanent Marker',cursive;margin:0;padding:4px 0 12px;transform:rotate(-2deg)}
@@ -61,7 +66,7 @@ button.chip:hover{border-color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
 .seg button:hover{border-color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selon);border-color:var(--sel)}
 .roots{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;max-width:760px}
 .pan{background:var(--pan);border-radius:16px;padding:18px;margin-bottom:16px}
 .picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 28px}
@@ -171,12 +176,12 @@ ul.ideas{margin:0;padding-left:1.1em}ul.ideas li{margin-bottom:6px}
 .legbtn{flex:none;margin:0 0 12px auto;min-height:34px;padding:0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:1360px){.logo .tag{display:none}}
 @media(max-width:1060px){.lg{display:none}}
-@media(max-width:760px){.logo{order:-2;font-size:28px;padding-bottom:4px}.legbtn{order:-1;margin-bottom:6px}nav{flex-basis:100%}nav a{padding:10px 8px 12px;font-size:15px}}
+@media(max-width:760px){.logo{order:-3;font-size:28px;padding-bottom:4px}.thbtn{order:-2;margin-bottom:6px}.legbtn{order:-1;margin-bottom:6px}nav{flex-basis:100%}nav a{padding:10px 8px 12px;font-size:15px}}
 @media(max-width:400px){nav{gap:0}nav a{padding:10px 5px 12px;font-size:14px}}
 .legbtn:hover{background:rgba(255,255,255,.14)}
 dialog.leg{width:min(1100px,94vw);max-height:90vh;border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.leg::backdrop{background:rgba(10,14,40,.55)}
-.leghd{position:sticky;top:0;background:var(--band);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:2}
+.leghd{position:sticky;top:0;background:linear-gradient(115deg,var(--band),var(--band2));color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:2}
 .leghd h2{font-size:28px;margin:0;color:#fff}
 .leghd button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
 .legbd{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
@@ -195,7 +200,30 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 .gp>small{font:600 13px 'Schibsted Grotesk',sans-serif;color:var(--mut);width:100%}
 .gp.sub .cs{color:var(--red)}
 .gc .row{margin-top:auto;padding-top:6px}
+.gc .why2{color:var(--ink);background:var(--pan);border-radius:10px;padding:8px 10px}
 .gc .btn{min-height:40px}
+.top .in{position:relative}
+.thbtn{flex:none;margin:0 6px 12px auto;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer;padding:0}
+.thbtn:hover,.legbtn:hover{background:rgba(255,255,255,.14)}
+.thbtn{margin-right:-20px}.thbtn+.legbtn{margin-left:0}
+.thpop{position:absolute;right:0;top:calc(100% - 4px);z-index:20;width:min(360px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.thpop[hidden]{display:none}
+.thpop h3{margin:0 0 10px}
+.swg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sw{display:grid;gap:6px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;text-align:left;font-size:14px;font-weight:600;color:var(--ink)}
+.sw[aria-pressed=true]{border-color:var(--sel);box-shadow:inset 0 0 0 1.5px var(--sel)}
+.swp{display:flex;align-items:center;gap:5px;height:40px;border-radius:8px;padding:0 10px;background:linear-gradient(115deg,var(--band),var(--band2))}
+.swp i{width:15px;height:15px;border-radius:50%;background:var(--k);border:2px solid #fff}
+.typer{margin:-6px 0 18px;max-width:640px}
+.typer label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.typer input{flex:1;min-width:0;min-height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.typer input:focus{border-color:var(--sel);outline:none}
+.typer .row{flex-wrap:nowrap}
+.typer .note{margin:6px 0 0;min-height:1.4em}
+#cBo{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+.cs .sl{font-size:.8em;margin-left:.06em}
+.stage{background:linear-gradient(180deg,var(--pan),var(--bg) 70%)}
+.qg>span{width:9em}
 @media(max-width:820px){.stage,.why,.picks,.quiz{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.qg>span{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -203,17 +231,18 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 </head>
 <body>
 <header class="top"><div class="in"><p class="logo">Guide Tone<span class="tag"> Harmony &amp; Ear Lab</span></p>
-<nav id="nav" aria-label="Sections"><a href="#chords" data-v="chords">Chord<span class="lg"> lab</span></a><a href="#shells" data-v="shells">Shell<span class="lg"> voicing</span>s</a><a href="#subs" data-v="subs">Sub<span class="lg">stitution</span>s</a><a href="#scales" data-v="scales">Scales</a><a href="#ear" data-v="ear">Ear<span class="lg"> training</span></a><a href="#drills" data-v="drills">Drills</a></nav><button class="legbtn" data-act="legend" type="button" aria-label="Signs and colours legend" title="Signs &amp; colours">Legend</button></div></header>
+<nav id="nav" aria-label="Sections"><a href="#chords" data-v="chords">Chord<span class="lg"> lab</span></a><a href="#shells" data-v="shells">Shell<span class="lg"> voicing</span>s</a><a href="#subs" data-v="subs">Sub<span class="lg">stitution</span>s</a><a href="#scales" data-v="scales">Scales</a><a href="#ear" data-v="ear">Ear<span class="lg"> training</span></a><a href="#drills" data-v="drills">Drills</a></nav><div class="thpop" id="thPop" hidden role="dialog" aria-label="Colour theme"><h3>Colour theme</h3><div class="swg" id="thSw"></div><h3>Light or dark</h3><div class="seg" id="thMode"></div></div><button class="thbtn" data-act="theme" type="button" aria-label="Colour theme" title="Colour theme" aria-expanded="false" aria-controls="thPop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 23 9.8C23 5.5 18 2 12 2Zm-5.5 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><button class="legbtn" data-act="legend" type="button" aria-label="Signs and colours legend" title="Signs &amp; colours">Legend</button></div></header>
 <dialog class="leg" id="legend" aria-labelledby="legT"><div class="leghd"><h2 id="legT">Signs &amp; colours</h2><button data-act="legclose" type="button">Close</button></div><div class="legbd" id="legBody"></div></dialog>
 <main>
 
 <section class="view" id="v-chords"><div class="wrap">
 <h2>Chord lab</h2>
-<p class="lede">Build any chord, see it spelled correctly, and hear it as a close, shell or rootless voicing. Tap any key or fret to hear a single note.</p>
+<p class="lede">Build any chord, including add chords, altered dominants and inversions, see it spelled correctly, and hear it as a close, shell or rootless voicing. Tap any key or fret to hear a single note.</p>
+<form class="typer" id="cForm" autocomplete="off"><label for="cType">Type a chord</label><div class="row"><input id="cType" type="text" placeholder="e.g. Eadd13(b5), Gm7/D, Bb13#11, F#ø7" spellcheck="false"><button class="btn pri" type="submit">Show</button></div><p class="note" id="cTypeMsg" role="status"></p></form>
 <div class="stage">
  <div><div class="sym" id="cSym"></div><p class="nm" id="cName"></p><div class="chips" id="cNotes"></div>
   <div class="row"><button class="btn pri" data-act="cplay">Play chord</button><button class="btn" data-act="carp">Arpeggiate</button></div></div>
- <div class="inst"><div class="kb" id="cKb"></div><div class="row lab"><span>Voicing</span><div class="seg" id="cVo"></div></div></div>
+ <div class="inst"><div class="kb" id="cKb"></div><div class="row lab"><span>Voicing</span><div class="seg" id="cVo"></div></div><div class="row lab"><span>Bass</span><div class="seg" id="cBs"></div><select id="cBo" aria-label="Any bass note"></select></div></div>
 </div>
 <div class="pan"><div style="margin-bottom:16px"><h3>Root</h3><div class="roots" id="cRoot"></div></div><div><h3>Quality</h3><div id="cQual"></div></div></div>
 <div class="pan"><div class="row between"><h3 style="margin:0">On the guitar</h3><div class="seg" id="cSh"></div></div><div class="fbw" id="cFb"></div></div>
@@ -325,16 +354,30 @@ const I=s=>P(s)[0];
 const T=(n,i)=>({l:(n.l+i.d-1)%7,pc:md(n.pc+i.s)});
 const FLI=[0,1,1,2,2,3,4,4,5,5,6,6];const RS=n=>{let d=md(n.pc-NAT[n.l]);if(d>6)d-=12;return Math.abs(d)>1||(d!==0&&[0,4,5,11].includes(n.pc))?{l:FLI[n.pc],pc:n.pc}:n};
 const QL=[
-['maj7','maj7','major seventh','1 3 5 7','9 5','Major'],['6','6','major sixth','1 3 5 6','9 5','Major'],['maj9','maj9','major ninth','1 3 5 7 9','9 5','Major'],['maj7#11','maj7♯11','Lydian major seventh','1 3 5 7 9 #11','9 #11','Major'],['maj7#5','maj7♯5','augmented major seventh','1 3 #5 7','9 #5','Major'],
-['7','7','dominant seventh','1 3 5 b7','9 13','Dominant'],['9','9','dominant ninth','1 3 5 b7 9','9 5','Dominant'],['13','13','dominant thirteenth','1 3 b7 9 13','9 13','Dominant'],['7b9','7♭9','dominant flat nine','1 3 5 b7 b9','b9 13','Dominant'],['7#9','7♯9','dominant sharp nine','1 3 5 b7 #9','#9 b13','Dominant'],['7#11','7♯11','Lydian dominant','1 3 5 b7 9 #11','9 #11','Dominant'],['7alt','7alt','altered dominant','1 3 b7 b9 #9 #11 b13','#9 b13','Dominant'],['7#5','7♯5','augmented seventh','1 3 #5 b7','9 #5','Dominant'],['7sus4','7sus4','suspended dominant','1 4 5 b7','9 5','Dominant'],
+['maj7','maj7','major seventh','1 3 5 7','9 5','Major'],['6','6','major sixth','1 3 5 6','9 5','Major'],['maj9','maj9','major ninth','1 3 5 7 9','9 5','Major'],['maj7#11','maj7♯11','Lydian major seventh','1 3 5 7 #11','9 #11','Major'],['maj7#5','maj7♯5','augmented major seventh','1 3 #5 7','9 #5','Major'],
+['7','7','dominant seventh','1 3 5 b7','9 13','Dominant'],['9','9','dominant ninth','1 3 5 b7 9','9 5','Dominant'],['13','13','dominant thirteenth','1 3 b7 9 13','9 13','Dominant'],['7b9','7♭9','dominant flat nine','1 3 5 b7 b9','b9 13','Dominant'],['7#9','7♯9','dominant sharp nine','1 3 5 b7 #9','#9 b13','Dominant'],['7#11','7♯11','Lydian dominant seventh','1 3 5 b7 #11','9 #11','Dominant'],['7alt','7alt','altered dominant','1 3 b7 b9 #9 #11 b13','#9 b13','Dominant'],['7#5','7♯5','augmented seventh','1 3 #5 b7','9 #5','Dominant'],['7sus4','7sus4','suspended dominant','1 4 5 b7','9 5','Dominant'],
 ['m7','m7','minor seventh','1 b3 5 b7','9 5','Minor'],['m9','m9','minor ninth','1 b3 5 b7 9','9 5','Minor'],['m6','m6','minor sixth','1 b3 5 6','9 5','Minor'],['mMaj7','m(maj7)','minor-major seventh','1 b3 5 7','9 5','Minor'],
 ['m7b5','m7♭5','half-diminished (ø7)','1 b3 b5 b7','11 b5','Diminished'],['dim7','°7','diminished seventh','1 b3 b5 bb7','b5 1','Diminished'],
-['7b5','7♭5','dominant flat five','1 3 b5 b7','9 b5','',1],['maj7b5','maj7♭5','major seventh flat five','1 3 b5 7','9 b5','',1],['maj','','major triad','1 3 5','5','',1],['min','m','minor triad','1 b3 5','5','',1],['sus2','sus2','suspended 2nd','1 2 5','5','',1],['sus4','sus4','suspended 4th','1 4 5','5','',1],['aug','+','augmented triad','1 3 #5','#5','',1],['dim','°','diminished triad','1 b3 b5','b5','',1]];
-const Q={};for(const [id,s,n,f,c,g,h] of QL)Q[id]={id,s,n,f,c,g,h};
+['7b5','7♭5','dominant flat five','1 3 b5 b7','9 b5','',1],['maj7b5','maj7♭5','major seventh flat five','1 3 b5 7','9 b5','',1],['maj','','major triad','1 3 5','5','',1],['min','m','minor triad','1 b3 5','5','',1],['sus2','sus2','suspended 2nd','1 2 5','5','',1],['sus4','sus4','suspended 4th','1 4 5','5','',1],['aug','+','augmented triad','1 3 #5','#5','',1],['dim','°','diminished triad','1 b3 b5','b5','',1],
+['5','5','power chord (root and 5th)','1 5','1','',1],['majb5','(♭5)','major flat five','1 3 b5','b5','',1],['msharp5','m(♯5)','minor sharp five','1 b3 #5','#5','',1],
+['69','6/9','six nine','1 3 5 6 9',''],['m69','m6/9','minor six nine','1 b3 5 6 9',''],['6sus4','6sus4','six, suspended 4th','1 4 5 6',''],['69#11','6/9(♯11)','Lydian six nine','1 3 6 9 #11',''],
+['add9','add9','added 9th','1 3 5 9',''],['madd9','m(add9)','minor added 9th','1 b3 5 9',''],['add11','add11','added 11th','1 3 5 11',''],['madd11','m(add11)','minor added 11th','1 b3 5 11',''],['add#11','add♯11','added sharp 11th','1 3 5 #11',''],
+['add13','add13','added 13th','1 3 5 13',''],['add13b5','add13(♭5)','added 13th, flat 5th','1 3 b5 13',''],['madd13','m(add13)','minor added 13th','1 b3 5 13',''],['addb9','add♭9','added flat 9th','1 3 5 b9',''],['addb13','add♭13','added flat 13th','1 3 5 b13',''],['maddb13','m(add♭13)','minor added flat 13th','1 b3 5 b13',''],
+['maj9#11','maj9(♯11)','Lydian major ninth','1 3 5 7 9 #11',''],['maj13','maj13','major thirteenth','1 3 7 9 13',''],['maj13#11','maj13(♯11)','Lydian major thirteenth','1 3 7 9 #11 13',''],['maj7sus2','maj7sus2','major 7th, suspended 2nd','1 2 5 7',''],['maj7sus4','maj7sus4','major 7th, suspended 4th','1 4 5 7',''],['maj9#5','maj9(♯5)','augmented major ninth','1 3 #5 7 9',''],
+['11','11','dominant eleventh (3rd usually left out)','1 5 b7 9 11',''],['9sus4','9sus4','suspended ninth','1 4 5 b7 9',''],['13sus4','13sus4','suspended thirteenth','1 4 b7 9 13',''],['7sus4b9','7sus4(♭9)','suspended flat nine','1 4 5 b7 b9',''],
+['7b13','7♭13','dominant flat thirteenth','1 3 5 b7 b13',''],['9b5','9(♭5)','ninth, flat 5th','1 3 b5 b7 9',''],['9#5','9(♯5)','ninth, sharp 5th','1 3 #5 b7 9',''],['9#11','9(♯11)','Lydian dominant ninth','1 3 5 b7 9 #11',''],
+['13b9','13(♭9)','thirteenth, flat 9th','1 3 b7 b9 13',''],['13#9','13(♯9)','thirteenth, sharp 9th','1 3 b7 #9 13',''],['13#11','13(♯11)','Lydian dominant thirteenth','1 3 b7 9 #11 13',''],
+['7b9b13','7♭9(♭13)','flat 9th, flat 13th','1 3 b7 b9 b13',''],['7#9b13','7♯9(♭13)','sharp 9th, flat 13th','1 3 b7 #9 b13',''],['7b9#9','7♭9(♯9)','flat and sharp 9th','1 3 b7 b9 #9',''],['7b9#11','7♭9(♯11)','flat 9th, sharp 11th','1 3 b7 b9 #11',''],['7#9#11','7♯9(♯11)','sharp 9th, sharp 11th','1 3 b7 #9 #11',''],
+['7b5b9','7♭5(♭9)','flat 5th, flat 9th','1 3 b5 b7 b9',''],['7#5b9','7♯5(♭9)','augmented, flat 9th','1 3 #5 b7 b9',''],['7#5#9','7♯5(♯9)','augmented, sharp 9th','1 3 #5 b7 #9',''],
+['m11','m11','minor eleventh','1 b3 5 b7 9 11',''],['m13','m13','minor thirteenth','1 b3 b7 9 13',''],['mMaj9','m(maj9)','minor-major ninth','1 b3 5 7 9',''],['m7add11','m7(add11)','minor 7th, added 11th','1 b3 5 b7 11',''],['m7b9','m7(♭9)','minor 7th, flat 9th (Phrygian)','1 b3 5 b7 b9',''],['m7#5','m7(♯5)','minor 7th, sharp 5th','1 b3 #5 b7',''],
+['m9b5','m9♭5','half-diminished ninth','1 b3 b5 b7 9',''],['m11b5','m11♭5','half-diminished eleventh','1 b3 b5 b7 11',''],['dimMaj7','°(maj7)','diminished major seventh','1 b3 b5 7','']];
+const Q={};for(const [id,s,n,f,c,g,h] of QL){let cc=c;if(!cc){const v=P(f),t=v.find(i=>i.d===3)||v.find(i=>i.d===4||i.d===2),sv=v.find(i=>i.d===7)||v.find(i=>i.d===6&&i!==t);cc=v.filter(i=>i.d!==1&&i!==t&&i!==sv&&!(i.d===5&&i.s===7)).slice(0,3).map(i=>i.t.replace('♭','b').replace('♯','#').replace('𝄫','bb')).join(' ')||'5'}Q[id]={id,s,n,f,c:cc,g,h}}
+const GRP=[['Triads',['maj','min','dim','aug','sus2','sus4','5','majb5','msharp5']],['Sixths & adds',['6','69','6sus4','69#11','add9','add11','add#11','add13','add13b5','addb9','addb13','m6','m69','madd9','madd11','madd13','maddb13']],['Major 7ths',['maj7','maj9','maj7#11','maj9#11','maj13','maj13#11','maj7b5','maj7sus2','maj7sus4']],['Dominant 7ths',['7','9','11','13','7sus4','9sus4','13sus4','7sus4b9','7b5']],['Altered dominants',['7b9','7#9','7#11','9#11','7b13','7alt','9b5','13b9','13#9','13#11','7b9b13','7#9b13','7b9#9','7b9#11','7#9#11','7b5b9']],['Minor 7ths',['m7','m9','m11','m13','mMaj7','mMaj9','m7add11','m7b9','m7#5']],['Diminished',['m7b5','m9b5','m11b5','dim7','dimMaj7']],['Augmented',['7#5','maj7#5','9#5','maj9#5','7#5b9','7#5#9']]];
 const name=c=>nm(c.r)+Q[c.q].s;
-const symH=c=>{const q=Q[c.q].s;let b='',u=q;if(/^m(?!aj)/.test(q)){b='m';u=q.slice(1)}else if(q==='°7'){b='°';u='7'}else if(q==='+'||q==='°'){b=q;u=''}const r=nm(c.r),a=r.slice(1);return`<span class="cs">${r[0]}${a?`<span class="ac">${a}</span>`:''}${b}${u?`<sup>${u}</sup>`:''}</span>`};
+const noteH=n=>{const r=nm(n),a=r.slice(1);return`${r[0]}${a?`<span class="ac">${a}</span>`:''}`};
+const symH=(c,bn)=>{const q=Q[c.q].s;let b='',u=q;if(/^m(?!aj)/.test(q)){b='m';u=q.slice(1)}else if(q[0]==='°'){b='°';u=q.slice(1)}else if(q==='+'){b=q;u=''}return`<span class="cs">${noteH(c.r)}${b}${u?`<sup>${u}</sup>`:''}${bn&&bn.pc!=null?`<span class="sl">/${noteH(bn)}</span>`:''}</span>`};
 const ivs=c=>P(Q[c.q].f);
-const guide=c=>{const v=ivs(c);return{t:v.find(i=>i.d===3)||v.find(i=>i.d===4||i.d===2),s7:v.find(i=>i.d===7)||v.find(i=>i.d===6)||v.find(i=>i.d===5)}};
+const guide=c=>{const v=ivs(c);let t=v.find(i=>i.d===3)||v.find(i=>i.d===4||i.d===2),s7=v.find(i=>i.d===7)||v.find(i=>i.d===6&&i!==t)||(!v.some(i=>i.d===7)&&v.find(i=>i.d===13))||v.find(i=>i.d===5&&i!==t);if(!t)t=v.find(i=>i.d===5)||v[0];if(!s7||s7===t)s7=v[0];return{t,s7}};
 const spell=(c,i)=>nm(T(c.r,i));
 const allIv=c=>{const a=ivs(c),seen=new Set(a.map(i=>md(i.s)));for(const i of P(Q[c.q].c))if(!seen.has(md(i.s))){a.push(i);seen.add(md(i.s))}return a};
 const role=(c,i)=>{const g=guide(c);if(md(i.s)===0)return'r';if(i===g.t||i===g.s7||(g.t&&i.t===g.t.t)||(g.s7&&i.t===g.s7.t))return'g';if(i.d===5)return'c';return't'};
@@ -342,7 +385,7 @@ const role=(c,i)=>{const g=guide(c);if(md(i.s)===0)return'r';if(i===g.t||i===g.s
 /* voicings with voice leading */
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const stack=(pcs,b)=>{let cur=b-1;return pcs.map(p=>{cur++;while(md(cur)!==p)cur++;return cur})};
-function voice(c,mode,prev){
+function voice(c,mode,prev,bp){
  const g=guide(c),r=c.r.pc;let ord;
  const uq=a=>{const s=new Set();return a.filter(i=>{const p=md(i.s);if(s.has(p))return false;s.add(p);return true})};
  if(mode==='shell')ord=[g.t,g.s7];
@@ -352,10 +395,13 @@ function voice(c,mode,prev){
  const pcs=ord.map(i=>md(r+i.s)),lo=mode==='shell'?52:50,hi=lo+11,tg=mode==='shell'?59:61,cand=[];
  for(let k=0;k<pcs.length;k++){const rot=pcs.slice(k).concat(pcs.slice(0,k));for(let b=lo;b<=hi;b++)if(md(b)===rot[0])cand.push(stack(rot,b))}
  const cost=v=>(prev&&prev.length===v.length?v.reduce((a,m,i)=>a+Math.abs(m-prev[i]),0):prev?Math.abs(avg(v)-avg(prev))*v.length:0)+.6*Math.abs(avg(v)-tg);
- cand.sort((a,b)=>cost(a)-cost(b));
- return{bass:36+r,up:cand[0],c};
+ let pool=cand;if(mode==='close'&&bp!=null){const inv=cand.filter(v=>md(v[0])===md(bp));if(inv.length)pool=inv}
+ pool.sort((a,b)=>cost(a)-cost(b));
+ return{bass:36+md(bp??r),up:pool[0],c};
 }
-const marksFor=v=>{const m=new Map(),c=v.c,all=allIv(c);m.set(v.bass,{c:'r',lab:'R'});for(const x of v.up){const i=all.find(i=>md(c.r.pc+i.s)===md(x));if(i)m.set(x,{c:role(c,i),lab:i.t==='1'?'R':i.t})}return m};
+const DEGN=['R','♭2','2','♭3','3','4','♯4','5','♭6','6','♭7','7'];
+const ivLab=(c,pc)=>{const i=allIv(c).find(i=>md(c.r.pc+i.s)===md(pc));return i?(i.t==='1'?'R':i.t):DEGN[md(pc-c.r.pc)]};
+const marksFor=v=>{const m=new Map(),c=v.c,all=allIv(c),bi=all.find(i=>md(c.r.pc+i.s)===md(v.bass));m.set(v.bass,{c:bi?role(c,bi):'c',lab:ivLab(c,v.bass)});for(const x of v.up){const i=all.find(i=>md(c.r.pc+i.s)===md(x));if(i)m.set(x,{c:role(c,i),lab:i.t==='1'?'R':i.t})}return m};
 
 /* audio */
 let ac=null,MAS=null,bus=null,timers=[];
@@ -540,7 +586,7 @@ function subs(c,nx){const o=[{id:'o',lab:'Original',ch:[c],why:'The chord as wri
 const rn=(c,k)=>{const d=((c.r.l-k.l)%7+7)%7;let a=md(c.r.pc-k.pc)-NAT[d];if(a>6)a-=12;if(a<-6)a+=12;const R=['I','II','III','IV','V','VI','VII'][d],q=c.q,lo=['m7','m9','m6','mMaj7','m7b5','dim7'].includes(q),sf={maj7:'maj7','6':'6',maj9:'maj9','maj7#11':'maj7♯11','maj7#5':'+maj7','7':'7','9':'9','13':'13','7b9':'7♭9','7#9':'7♯9','7#11':'7♯11','7alt':'7alt','7#5':'+7','7sus4':'7sus',m7:'7',m9:'9',m6:'6',mMaj7:'(maj7)',m7b5:'ø7',dim7:'°7'}[q]||'';return(a<0?'♭'.repeat(-a):'♯'.repeat(a))+(lo?R.toLowerCase():R)+sf};
 
 /* state */
-let st={c:{r:7,q:'13',v:'rootless',sh:'all'},sh:{k:0,p:0,pat:'6',sel:1},sb:{k:0,p:2,v:'shell',bpm:110,picks:null,sel:3},sc:{r:2,id:'hirajoshi'},dr:{t:'name',stats:{},best:0},ear:{ex:'int',auto:true,inst:'epiano',stats:{},inc:{int:['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'],chord:['maj7','7','m7','m7b5','dim7','mMaj7'],scale:['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'],prog:['I','IV','V','vi','ii','Imaj7','ii7','V7','vi7','VI7','♭II7'],pp:['C','D','E','F','G','A','B'],deg:['1','2','3','4','5','6','7'],ctx:['1','2','3','4','5','6','7'],mel:['1','2','3','4','5','6','7']},mode:{int:'up',chord:'close',scale:'updown',prog:'jazz',pp:'one',deg:'maj',ctx:'auto',mel:'4'}}};
+let st={ui:{pal:'bluenote',mode:'auto'},c:{r:7,q:'13',v:'rootless',sh:'all',bs:'r'},sh:{k:0,p:0,pat:'6',sel:1},sb:{k:0,p:2,v:'shell',bpm:110,picks:null,sel:3},sc:{r:2,id:'hirajoshi'},dr:{t:'name',stats:{},best:0},ear:{ex:'int',auto:true,inst:'epiano',stats:{},inc:{int:['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'],chord:['maj7','7','m7','m7b5','dim7','mMaj7'],scale:['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'],prog:['I','IV','V','vi','ii','Imaj7','ii7','V7','vi7','VI7','♭II7'],pp:['C','D','E','F','G','A','B'],deg:['1','2','3','4','5','6','7'],ctx:['1','2','3','4','5','6','7'],mel:['1','2','3','4','5','6','7']},mode:{int:'up',chord:'close',scale:'updown',prog:'jazz',pp:'one',deg:'maj',ctx:'auto',mel:'4'}}};
 try{const s=JSON.parse(localStorage.getItem('changes-v1'));if(s)for(const k in st)Object.assign(st[k],s[k]||{})}catch(e){}
 const save=()=>{try{localStorage.setItem('changes-v1',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -551,22 +597,48 @@ const keyOpts=el=>{el.innerHTML=ROOTS.map((r,i)=>`<option value="${i}">${nm(r)}<
 
 /* Chord lab */
 let cV=null;
-function rChords(){const s=st.c,c={r:ROOTS[s.r],q:s.q},q=Q[s.q],iv=ivs(c),g=guide(c);
- $('#cSym').innerHTML=symH(c);$('#cName').textContent=`${nm(c.r)} ${q.n} · ${iv.map(i=>i.t).join(' ')}`;
+const INVN=['Root position','1st inversion','2nd inversion','3rd inversion'];
+function invTones(c){const v=ivs(c),th=v.find(i=>i.d===3||i.d===2||i.d===4)||null,fi=v.find(i=>i.d===5)||null,se=v.find(i=>i.d===7)||v.find(i=>i.d===6&&i!==th)||(!v.some(i=>i.d===7)&&v.find(i=>i.d===13))||null;return[v[0],th,fi,se]}
+const ordT=t=>{if(t==='1'||t==='R')return'root';const n=+t.replace(/[^0-9]/g,'');return t+(n===2?'nd':n===3?'rd':'th')};
+const ivBetween=(r,n)=>{const d=((n.l-r.l)%7+7)%7,MJ=[0,2,4,5,7,9,11];let a=md(n.pc-r.pc)-MJ[d];if(a>6)a-=12;if(a<-6)a+=12;return(a<0?'♭'.repeat(-a):'♯'.repeat(a))+(d+1)};
+function bassInfo(c,bs){if(!bs||bs==='r')return null;const it=invTones(c);let pc,n,lab;
+ if(bs[0]==='p'){pc=+bs.slice(1);if(pc===c.r.pc)return null;const i=allIv(c).find(i=>md(c.r.pc+i.s)===pc);n=i?T(c.r,i):RS(ROOTS[pc]);lab=i?(i.t==='1'?'R':i.t):ivBetween(c.r,n)}
+ else{const i=it[+bs];if(!i)return null;n=T(c.r,i);pc=n.pc;lab=i.t}
+ const k=it.findIndex(i=>i&&md(c.r.pc+i.s)===pc);const inChord=ivs(c).some(i=>md(c.r.pc+i.s)===pc);
+ const title=k>0?`${INVN[k]}: the ${ordT(lab)} (${nm(n)}) in the bass`:inChord?`the ${ordT(lab)} (${nm(n)}) in the bass`:`slash chord: ${nm(n)} in the bass, a ${ordT(lab)} above the root and not a chord tone`;
+ return{n,pc,lab,k,inChord,title}}
+function soundsLike(c,b){if(!b||b.inChord)return'';const set=new Set([...ivs(c).map(i=>md(c.r.pc+i.s)),b.pc]),rel=[...set].map(p=>md(p-b.pc)).sort((x,y)=>x-y).join(',');
+ for(const [id,q] of Object.entries(Q)){const ps=[...new Set(P(q.f).map(i=>md(i.s)))].sort((x,y)=>x-y).join(',');if(ps===rel)return`Together the notes spell ${name({r:b.n,q:id})}: the slash chord is that chord with an upper structure on top.`}
+ for(const [id,q] of Object.entries(Q)){const ps=new Set(P(q.f).map(i=>md(i.s)));const need=[...set].map(p=>md(p-b.pc));if(need.every(x=>ps.has(x))&&ps.size===need.length+1)return`The notes sound like ${name({r:b.n,q:id})} with one note left out.`}
+ return''}
+const GORD=['Major modes','Blues & pentatonic','Jazz: melodic minor','Jazz: symmetric & bebop','Harmonic & synthetic','Eastern Europe & manouche','Japan','South Asia & Middle East'];
+function fitScales(c){const pcs=ivs(c).map(i=>md(i.s));const auto=SCL.slice().sort((a,b)=>GORD.indexOf(a[0])-GORD.indexOf(b[0])).map(x=>x[1]).filter(id=>{const sp=new Set(P(SC[id].f).map(i=>md(i.s)));return pcs.every(p=>sp.has(p))});return[...new Set([...(FIT[c.q]||[]),...auto])].slice(0,6)}
+function tens(c){if(TEN[c.q])return TEN[c.q];const f=fitScales(c)[0];if(!f)return'none that sit cleanly in a common scale';const sp=new Set(P(SC[f].f).map(i=>md(i.s))),cp=new Set(ivs(c).map(i=>md(i.s)));const L=[['♭9',1],['9',2],['♯9',3],['11',5],['♯11',6],['♭13',8],['13',9]].filter(([t,p])=>sp.has(p)&&!cp.has(p)&&!(t==='11'&&cp.has(4)));return L.length?L.map(x=>x[0]).join(', ')+` (from ${SC[f].n})`:'the chord already contains them'}
+const normQ=x=>x.replace(/\s/g,'').replace(/[()]/g,'').replace(/#/g,'♯').replace(/b(?=\d)/g,'♭').replace(/(.)-(?=\d)/g,'$1♭').replace(/(.)\+(?=\d)/g,'$1♯').replace(/Δ|Maj|MAJ|M(?=\d)/g,'maj').replace(/^-/,'m').replace(/^min/,'m').replace(/^mi(?!n)/,'m').replace(/dim/g,'°').replace(/^o(?=7|$)/,'°').replace(/aug/g,'+').replace(/ø7?/,'m7♭5').replace(/sus(?!\d)/,'sus4').replace(/add2/,'add9').toLowerCase();
+const QALIAS={'maj':'maj','':'maj','m':'min','7+':'7#5','+7':'7#5','maj7+':'maj7#5','+maj7':'maj7#5','9+':'9#5','6/9':'69','69':'69','m69':'m69','m6/9':'m69','7♭5♯9':'7b5b9'};
+function parseChord(str){const t=str.trim().replace(/♯/g,'#').replace(/♭/g,'b');const sm=t.match(/^(.*?)\/([A-Ga-g](?:#|b)?)$/);const main=sm?sm[1]:t;const m=main.match(/^([A-Ga-g])(#|b)?(.*)$/);if(!m)return null;
+ const pcOf=(L,a)=>md(NAT['CDEFGAB'.indexOf(L.toUpperCase())]+(a==='#'?1:a==='b'?-1:0));const rpc=pcOf(m[1],m[2]);const key=normQ(m[3]);
+ let q=Object.keys(Q).find(id=>normQ(Q[id].s)===key);if(!q&&QALIAS[key]!==undefined)q=QALIAS[key];if(!q||!Q[q])return null;
+ let bs='r';if(sm){const bm=sm[2].match(/^([A-Ga-g])(#|b)?$/);bs='p'+pcOf(bm[1],bm[2])}return{r:ROOTS.findIndex(x=>x.pc===rpc),q,bs}}
+function rChords(){const s=st.c,c={r:ROOTS[s.r],q:s.q},q=Q[s.q],iv=ivs(c),g=guide(c),bi=bassInfo(c,s.bs);
+ $('#cSym').innerHTML=symH(c,bi&&bi.n);$('#cName').textContent=`${nm(c.r)} ${q.n}${bi?' · '+bi.title:''} · ${iv.map(i=>i.t).join(' ')}`;
+ const it=invTones(c);seg($('#cBs'),[['r','Root'],...it.slice(1).map((x,k)=>x?[String(k+1),['1st inv.','2nd inv.','3rd inv.'][k]]:null).filter(Boolean)],bi&&bi.k>0?String(bi.k):s.bs&&s.bs[0]==='p'?'':'r','cbs');
+ $('#cBo').innerHTML='<option value="">Other bass…</option>'+ROOTS.map((r,i)=>`<option value="p${i}"${s.bs==='p'+r.pc&&!(bi&&bi.k>0)?' selected':''}>/${nm(RS(r))}</option>`).join('');
  $('#cNotes').innerHTML=iv.map(i=>chip(spell(c,i),i.t==='1'?'R':i.t,role(c,i))).join('');
  seg($('#cVo'),[['close','Close'],['shell','Shell'],['rootless','Rootless']],s.v,'cvo');
- cV=voice(c,s.v,null);kb($('#cKb'),36,76,marksFor(cV));
+ cV=voice(c,s.v,null,bi?bi.pc:undefined);kb($('#cKb'),36,76,marksFor(cV));
  rootBtns($('#cRoot'),s.r,'croot');
- $('#cQual').innerHTML=['Major','Dominant','Minor','Diminished'].map(gn=>`<div class="qg"><span>${gn}</span><div class="seg">${QL.filter(x=>x[5]===gn).map(x=>`<button aria-pressed="${x[0]===s.q}" data-act="cq" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>`).join('');
+ $('#cQual').innerHTML=GRP.map(([gn,ids])=>`<div class="qg"><span>${gn}</span><div class="seg">${ids.map(id=>`<button aria-pressed="${id===s.q}" data-act="cq" data-v="${id}" title="${esc(Q[id].n)}">${Q[id].s||'maj'}</button>`).join('')}</div></div>`).join('');
  seg($('#cSh'),[['all','All chord tones'],['6a','Root 6 R–7–3'],['6b','Root 6 R–3–7'],['5a','Root 5 R–3–7'],['5b','Root 5 R–7–3']],s.sh,'csh');
  const all=allIv(c);let mkf;
  if(s.sh==='all')mkf=(st_,f)=>{const i=all.find(i=>md(c.r.pc+i.s)===md(OPEN[st_]+f));return i&&iv.some(j=>md(j.s)===md(i.s))?{c:role(c,i),lab:i.t==='1'?'R':i.t}:null};
  else{const p=shapeOf(c,s.sh)||[];mkf=(st_,f)=>{const x=p.find(x=>x.s===st_&&x.f===f);return x?{c:x.c,lab:x.lab}:null}}
  fb($('#cFb'),mkf);
  const sv=voice(c,'shell',null),rv=voice(c,'rootless',null),nmv=v=>v.up.map(m=>{const i=all.find(i=>md(c.r.pc+i.s)===md(m));return spell(c,i)}).join(' ');
- $('#cInfo').innerHTML=`<div><h3>Guide tones</h3><p>The ${g.t.t} (${spell(c,g.t)}) and ${g.s7.t} (${spell(c,g.s7)}) define this chord. Change either and it becomes a different quality.</p><p class="note">Shell voicing: ${nm(c.r)} in the bass, ${nmv(sv)} above.<br>Rootless voicing: ${nmv(rv)}.</p></div>
- <div><h3>Scales that fit</h3><div class="chips">${(FIT[s.q]||[]).map(id=>chip(nm(c.r)+' '+SC[id].n,'','s',`data-act="goscale" data-v="${id}"`)).join('')}</div><p class="note">Usual tensions: ${TEN[s.q]}.</p></div>
- <div><h3>Colour key</h3><div class="chips">${chip('Root','','r')}${chip('Guide tones','3rd, 7th','g')}${chip('Fifth','','c')}${chip('Tensions','9 11 13','t')}</div><p class="note">The same colours are used on the keyboard, the neck and the shell diagrams.</p></div>`}
+ const invTxt=bi?`<p><b>${name(c)}/${nm(bi.n)}</b>: ${bi.title}. ${bi.k>0?'An inversion keeps the chord\'s function but changes the bass line, so you can walk the bass smoothly between chords.':'A slash chord puts a non-chord tone in the bass, often as a pedal note or a passing bass line.'} ${soundsLike(c,bi)}</p>`:`<p class="note">Choose an inversion or any bass note to make a slash chord such as ${name(c)}/${spell(c,it[2]||it[1]||it[3]||it[0])}.</p>`;
+ $('#cInfo').innerHTML=`<div><h3>Guide tones</h3><p>The ${ordT(g.t.t)} (${spell(c,g.t)}) and ${ordT(g.s7.t)} (${spell(c,g.s7)}) define this chord. Change either and it becomes a different quality.</p><p class="note">Shell voicing: ${nm(c.r)} in the bass, ${nmv(sv)} above.<br>Rootless voicing: ${nmv(rv)}.</p></div>
+ <div><h3>Bass and inversions</h3>${invTxt}</div>
+ <div><h3>Scales that fit</h3><div class="chips">${fitScales(c).map(id=>chip(nm(c.r)+' '+SC[id].n,'','s',`data-act="goscale" data-v="${id}"`)).join('')||'<span class="note">No scale in the library contains every note of this chord.</span>'}</div><p class="note">Usual tensions: ${tens(c)}.</p></div>`}
 
 /* Shells */
 let shSeq=[],shV=[];
@@ -596,7 +668,7 @@ function rSubs(){const s=st.sb,key=ROOTS[s.k];$('#sbK').value=s.k;$('#sbP').valu
  $('#sbSheet').innerHTML=sbOrig.map((c,i)=>{if(cov[i]!==undefined){const j=cov[i],ch=sbBar(i,false,cov);return`<div class="bar${i===s.sel?' sel':''}" data-act="sbsel" data-v="${i}" id="sbb${i}"><div class="rn">${ch.map(x=>rn(x,key)).join('  ')}</div><div class="bsym">${ch.map(x=>`<span class="ch">${symH(x)}</span>`).join('')}</div><div class="was">was ${name(c)} · part of bar ${j+1}'s sub</div><select disabled aria-label="Bar ${i+1} is part of bar ${j+1}'s substitution"><option>Part of bar ${j+1}</option></select></div>`}
  const o=sbOpts[i][s.picks[i]],chg=s.picks[i]>0;return`<div class="bar${i===s.sel?' sel':''}" data-act="sbsel" data-v="${i}" id="sbb${i}"><div class="rn">${o.ch.map(x=>rn(x,key)).join('  ')}</div><div class="bsym">${o.ch.map(x=>`<span class="${chg?'ch':''}">${symH(x)}</span>`).join('')}</div><div class="was">${chg?'was '+name(c):''}</div><select data-bar="${i}" aria-label="Substitution for bar ${i+1}">${sbOpts[i].map((x,j)=>`<option value="${j}"${j===s.picks[i]?' selected':''}>${esc(x.lab)}</option>`).join('')}</select></div>`}).join('');
  const i=s.sel,cv=cov[i],o=cv!==undefined?sbOpts[cv][s.picks[cv]]:sbOpts[i][s.picks[i]],c=sbOrig[i],bch=sbBar(i,false,cov),first=bch[0],changed=cv!==undefined||s.picks[i]>0;
- $('#sbWhyT').textContent=`Bar ${i+1}: ${changed?name(c)+' → '+bch.map(name).join(' '):name(c)}${cv!==undefined?` (part of bar ${cv+1}'s sub)`:''}`;$('#sbWhy').textContent=o.why;
+ $('#sbWhyT').textContent=`Bar ${i+1}: ${changed?name(c)+' → '+bch.map(name).join(' '):name(c)}${cv!==undefined?` (part of bar ${cv+1}'s sub)`:''}`;$('#sbWhy').innerHTML=(changed?'<b>Why it works:</b> ':'')+esc(o.why);
  const cm=bch.map(x=>common(x,c)).flat();$('#sbCommon').textContent=changed?`Notes shared with ${name(c)}: ${[...new Set(cm)].join(' ')||'none, it works by voice leading and bass motion'}.`:'Choose a substitution in the bar to compare.';
  const fl=sbFlat(false);let prev=null,vv=null;for(const x of fl){const v=voice(x.c,s.v,prev);prev=v.up;if(x.bar===i&&!vv)vv=v}
  kb($('#sbKb'),36,76,marksFor(vv||voice(first,s.v,null)));drawGT($('#sbGt'),fl.map(x=>x.c));rGloss()}
@@ -623,8 +695,9 @@ const SUBLIB=[
 ['Tritone ii–V','Replace a whole ii–V with the ii–V a tritone away. The bass slides down by half steps into the tonic.',G(['2 m7','5 7','1 maj7']),G(['b6 m7','b2 7','1 maj7'])],
 ['Deceptive resolution','Let V7 land somewhere other than I: on vi, or on ♭VImaj7 borrowed from minor. Then come home later.',G(['2 m7','5 7','1 maj7','1 maj7']),G(['2 m7','5 7','b6 maj7','1 maj7'])],
 ['Same-note chords','Some chords contain exactly the same notes: iiø7 equals ivm6, and a °7 repeats every minor 3rd.',G(['2 m7b5','5 7b9','1 m6']),G(['4 m6','5 7b9','1 m6'])]];
+const SUBWHY={"Tritone substitution": "The 3rd and 7th of V7 form a tritone, the restless interval that wants to resolve. ♭II7 contains the same tritone with the roles swapped, so it pulls to I just as hard, and its root falls a half step into the tonic.", "Related ii": "ii7 is V9 without its root (Dm7 = the top of G9), so it adds no new tension, just motion. Its root rises a 4th to V, the strongest root movement there is.", "Secondary dominants": "Raising a chord's 3rd turns it into a temporary leading tone a half step below the next chord's root (C♯ → D). That borrows the V7 → I pull for any target chord.", "Dominant chains": "Each dominant's 3rd and 7th slide a half step into the 7th and 3rd of the next dominant, so tension keeps renewing instead of resolving until the final I.", "Diatonic substitution": "iii and vi share three of their four notes with I (and IV with ii). The function stays the same; only the bass note and the colour change.", "Backdoor ii–V": "The pull comes from below instead of from the leading tone: in ♭VII7 the ♭6 falls a half step to the 5th and the 4th falls to the 3rd, a softer, gospel-flavoured landing.", "Modal interchange": "Borrowed chords keep the same tonic but use the parallel minor's ♭3, ♭6 and ♭7. The ♭6 in ivm6 leans down a half step to the 5th, giving a bittersweet pull without leaving the key.", "Passing diminished": "♯I°7 is a rootless V7♭9 of ii (C♯°7 ≈ A7♭9), so it is a secondary dominant in disguise, and the bass climbs smoothly by half step.", "Leading-tone °7": "A °7 a half step below a chord is that chord's rootless V7♭9. Its notes sit a half step from the target's notes, so they act like leading tones from several sides.", "Chromatic approach": "Half-step root motion is the smoothest bass line, and the chord a half step above is the tritone sub of the target's own V7, so it carries real dominant pull.", "Altered and augmented dominants": "Keeping the 3rd and 7th keeps the dominant function. Each altered tension (♭9 ♯9 ♯11 ♭13) lies a half step from a note of the target chord, adding more leading tones.", "Diminished for V7♭9": "V7♭9 without its root is 3, 5, ♭7 and ♭9: exactly a °7 chord. The tritone and the ♭9 pull survive, so the dominant function survives too.", "Suspended dominant": "V7sus4 is ii7 over V's bass (G7sus4 ≈ Dm7/G): subdominant and dominant at once. Holding back the 3rd removes the tritone, so the resolution feels softer and more open.", "Lady Bird turnaround": "Read backwards it is a chain: ♭II7 is the tritone sub of V7, ♭VImaj7 is a 4th below it, ♭III7 is the dominant of ♭VI. Roots fall in 5ths and the last chord lands on I from a half step above.", "Coltrane changes": "Keys a major 3rd apart split the octave into three equal parts, so the cycle comes home after three moves. Each new key is entered through its own V7, so every jump still sounds like a cadence.", "Chromatic mediants": "The two chords share one note and every other voice moves by a half or whole step, so the voice leading is smooth even though the colour change is dramatic.", "Blues ♯IV°7": "♯IV°7 works as a rootless V7♭9 of V, and its bass climbs a half step to the 5th of I (F♯ → G under C7), a strong chromatic lead back home.", "Neapolitan in minor": "♭IImaj7 shares the minor key's 4th and ♭6 with iiø7, so it does the same pre-dominant job. Its ♭2 falls to the leading tone in V7, which makes the cadence darker and more dramatic.", "Tritone ii–V": "Both chords are swapped for their tritone partners. The guide tones still move by half step, and the bass lands on I from a half step above.", "Deceptive resolution": "V7 sets up the expectation of I. ♭VImaj7 still contains the tonic note and the leading tone's resolution, so it sounds logical, but the new root surprises the ear.", "Same-note chords": "Chords made of the same pitches can be named from any of their notes. Renaming changes which note sits in the bass and what a soloist targets, while the sound stays the same."};
 const glChords=(k,arr)=>arr.map(([iv,q])=>mk(k,[iv,q]));
-function rGloss(){const key=ROOTS[st.sb.k];$('#sbGloss').innerHTML=SUBLIB.map(([n,t,b,a],i)=>`<div class="gc"><h4>${n}</h4><p>${t}</p><div class="gp"><small>Plain</small>${glChords(key,b).map(symH).join('')}</div><div class="gp sub"><small>With the substitution</small>${glChords(key,a).map(symH).join('')}</div><div class="row"><button class="btn" data-act="glp" data-v="${i}:0">Play plain</button><button class="btn pri" data-act="glp" data-v="${i}:1">Play substitute</button></div></div>`).join('')}
+function rGloss(){const key=ROOTS[st.sb.k];$('#sbGloss').innerHTML=SUBLIB.map(([n,t,b,a],i)=>`<div class="gc"><h4>${n}</h4><p>${t}</p>${SUBWHY[n]?`<p class="why2"><b>Why it works:</b> ${SUBWHY[n]}</p>`:''}<div class="gp"><small>Plain</small>${glChords(key,b).map(symH).join('')}</div><div class="gp sub"><small>With the substitution</small>${glChords(key,a).map(symH).join('')}</div><div class="row"><button class="btn" data-act="glp" data-v="${i}:0">Play plain</button><button class="btn pri" data-act="glp" data-v="${i}:1">Play substitute</button></div></div>`).join('')}
 function playSubs(orig){const s=st.sb,fl=sbFlat(orig);playSeq(fl,s.bpm,s.v,(k,v)=>{document.querySelectorAll('.bar.now').forEach(e=>e.classList.remove('now'));const b=$('#sbb'+fl[k].bar);if(b)b.classList.add('now');kb($('#sbKb'),36,76,marksFor(v))},()=>false)}
 
 /* Scales */
@@ -653,7 +726,9 @@ const rr=()=>ROOTS[Math.floor(Math.random()*12)];
 function pack(opts,ans){const o=shuf(opts.map((t,i)=>({t,ok:i===0})));return{opts:o.map(x=>x.t),ans:o.findIndex(x=>x.ok)}}
 const pick4=(ans,pool)=>[ans,...shuf(pool.filter(x=>x!==ans)).slice(0,3)];
 const DR={
- name:{n:'Name the chord',g(){const q=rnd(['maj7','7','m7','m7b5','dim7','mMaj7','6','m6','7sus4','maj7#5','7#5']),c={r:rr(),q};const ops=pick4(q,['maj7','7','m7','m7b5','dim7','mMaj7','6','m6','7sus4','maj7#5','7#5']);return{q:'Which chord is spelled',b:ivs(c).map(i=>spell(c,i)).join(' '),...pack(ops.map(x=>name({r:c.r,q:x})),0),e:`${name(c)} = ${ivs(c).map(i=>i.t).join(' ')}.`,p:()=>playV(voice(c,'close',null),1)}}},
+ inv:{n:'Inversions',g(){const q=rnd(['maj','min','maj7','7','m7','m7b5','6','m6','mMaj7','sus4']),c={r:rr(),q},it=invTones(c),ks=it.map((x,i)=>x?i:-1).filter(i=>i>=0),k=rnd(ks),rest=ivs(c).filter(i=>md(i.s)!==md(it[k].s)).sort((a,b)=>md(a.s-it[k].s)-md(b.s-it[k].s)),lab=x=>x===0?name(c):name(c)+'/'+spell(c,it[x]);
+  const ops=ks.map(x=>lab(x));if(ops.length<4)ops.push(name({r:T(c.r,I('6')),q:'m7'}));const a=lab(k);return{q:'Name the chord. The first note is the bass',b:[it[k],...rest].map(i=>spell(c,i)).join(' '),...pack([a,...ops.filter(x=>x!==a)].slice(0,4),0),e:`${a}: ${INVN[k].toLowerCase()}, ${k===0?'the root':'the '+ordT(it[k].t)} in the bass.`,p:()=>playV(voice(c,'close',null,md(c.r.pc+it[k].s)),1)}}},
+ name:{n:'Name the chord',g(){const NQ=['maj7','7','m7','m7b5','dim7','mMaj7','6','m6','7sus4','maj7#5','7#5','add9','madd9','69','add13b5','7b9','9','m9','maj9','majb5'],q=rnd(NQ),c={r:rr(),q};const ops=pick4(q,NQ);return{q:'Which chord is spelled',b:ivs(c).map(i=>spell(c,i)).join(' '),...pack(ops.map(x=>name({r:c.r,q:x})),0),e:`${name(c)} = ${ivs(c).map(i=>i.t).join(' ')}.`,p:()=>playV(voice(c,'close',null),1)}}},
  guide:{n:'Guide tones',g(){const q=rnd(['maj7','7','m7','m7b5','6','mMaj7','dim7']),c={r:rr(),q};const ops=[...new Set(pick4(q,['maj7','7','m7','m7b5','6','mMaj7','dim7','m6']).map(x=>{const cc={r:c.r,q:x},g=guide(cc);return spell(cc,g.t)+' & '+spell(cc,g.s7)}))];while(ops.length<4){const cc={r:T(c.r,I(rnd(['2','4','5']))),q},g=guide(cc),t=spell(cc,g.t)+' & '+spell(cc,g.s7);if(!ops.includes(t))ops.push(t)}const g=guide(c);return{q:'What are the 3rd and 7th of',b:name(c),bh:symH(c),...pack(ops,0),e:`The ${g.t.t} is ${spell(c,g.t)} and the ${g.s7.t} is ${spell(c,g.s7)}.`,p:()=>playV(voice(c,'shell',null))}}},
  tri:{n:'Tritone subs',g(){const c={r:rr(),q:'7'},t={r:T(c.r,I('b5')),q:'7'};const ops=[t,{r:T(c.r,I('4')),q:'7'},{r:T(c.r,I('b2')),q:'7'},{r:T(c.r,I('6')),q:'7'}].map(name);return{q:'Tritone substitute for',b:name(c),bh:symH(c),...pack(ops,0),e:`${name(t)}: its guide tones ${gt(t)} are ${gt(c)} respelled.`,p:()=>{playV(voice(c,'shell',null))}}}},
  cs:{n:'Chord–scale',g(){const pairs=[['7alt','altered'],['m7b5','locNat2'],['maj7#11','lydian'],['7#11','lydDom'],['7b9','dimHW'],['dim7','dimWH'],['mMaj7','melMinor'],['m7','dorian'],['maj7#5','lydAug'],['7#5','wholeTone'],['7sus4','mixolydian'],['m6','melMinor']],[q,id]=rnd(pairs),c={r:rr(),q};const pool=[...new Set(pairs.map(p=>p[1]))].filter(x=>(!(FIT[q]||[]).includes(x)&&!(q==='dim7'&&x==='dimHW'))||x===id);const ops=pick4(id,pool);return{q:'Which scale fits',b:name(c),bh:symH(c),...pack(ops.map(x=>nm(c.r)+' '+SC[x].n),0),e:`${nm(c.r)} ${SC[id].n}: ${SC[id].d}`,p:()=>playV(voice(c,'rootless',null))}}}};
@@ -672,7 +747,7 @@ const DEGS=['1','b2','2','b3','3','4','#4','5','b6','6','b7','7'],SOL=['do','ra'
 const DL=d=>d.replace('b','♭').replace('#','♯');
 const PT={tri:['I','ii','iii','IV','V','vi','V7'],jazz:['Imaj7','ii7','iii7','IVmaj7','V7','vi7','VI7','II7','♭II7','iv7','♭VII7','♯I°7','♭VImaj7']};
 const PJ={I:['1','maj'],ii:['2','min'],iii:['3','min'],IV:['4','maj'],V:['5','maj'],vi:['6','min'],V7:['5','7'],Imaj7:['1','maj7'],ii7:['2','m7'],iii7:['3','m7'],IVmaj7:['4','maj7'],vi7:['6','m7'],VI7:['6','7'],II7:['2','7'],'♭II7':['b2','7'],iv7:['4','m7'],'♭VII7':['b7','7'],'♯I°7':['#1','dim7'],'♭VImaj7':['b6','maj7']};
-const CQ=['maj','min','dim','aug','sus2','sus4','maj7','7','m7','m7b5','dim7','mMaj7','6','m6','7sus4','maj7#5','9','maj9','m9','13','7b9','7#9','7alt'];
+const CQ=['maj','min','dim','aug','sus2','sus4','5','majb5','add9','madd9','6','m6','69','add11','add13','maj7','7','m7','m7b5','dim7','mMaj7','7sus4','maj7#5','7#5','9','maj9','m9','11','m11','13','maj13','7b9','7#9','7#11','7b13','7alt','13b9','dimMaj7'];
 const CL={maj:'Major',min:'Minor',dim:'Dim',aug:'Aug'};
 const ri12=()=>Math.floor(Math.random()*12),tmOf=k=>{let t=60+k.pc;if(t>66)t-=12;return t};
 const t0=()=>ctx().currentTime+.06;
@@ -686,7 +761,7 @@ const EX={
  int:{n:'Intervals',q:'Name the interval.',all:INTV.map(x=>x[0]),lab:x=>[x,INTV[INS[x]-1][1]],pre:{Starter:['M2','M3','P4','P5','P8'],'Within an octave':INTV.slice(0,12).map(x=>x[0]),'With 9ths':INTV.map(x=>x[0])},ml:'Direction',modes:[['up','Up'],['down','Down'],['harm','Together'],['mix','Mixed']],
   gen(set,m){const a=rnd(set),s=INS[a],lo=50+Math.floor(Math.random()*(72-s-50+1)),d=m==='mix'?rnd(['up','down','harm']):m,ns=d==='down'?[lo+s,lo]:[lo,lo+s];
    return{ans:[a],play(){const b=newBus(),t=t0();if(d==='harm'){tone(lo,t,1.5,.3,b);tone(lo+s,t,1.5,.3,b)}else{tone(ns[0],t,.8,.36,b);tone(ns[1],t+.8,1.2,.36,b)}},ref:()=>{const b=newBus();tone(ns[0],t0(),1,.36,b)},refLab:'First note',mk:noteMk([ns[0],ns[1]],['r','g']),info:`${SH[md(ns[0])]} to ${SH[md(ns[1])]}${d==='harm'?' together':''}: ${INTV[s-1][1]} (${s} semitones).`}}},
- chord:{n:'Chords',q:'Name the chord quality.',all:CQ,lab:x=>[CL[x]||Q[x].s,Q[x].n],pre:{Triads:['maj','min','dim','aug'],'Triads + sus':['maj','min','dim','aug','sus2','sus4'],Sevenths:['maj7','7','m7','m7b5','dim7','mMaj7'],'Jazz colours':['maj7','6','7','m7','m6','m7b5','7sus4','9','m9','13','7b9','7alt']},ml:'Voicing',modes:[['close','Block'],['arp','Arpeggio, then block'],['inv','Random inversions'],['jazz','Bass + rootless']],
+ chord:{n:'Chords',q:'Name the chord quality.',all:CQ,lab:x=>[CL[x]||Q[x].s,Q[x].n],pre:{Triads:['maj','min','dim','aug'],'Triads + sus':['maj','min','dim','aug','sus2','sus4'],Sevenths:['maj7','7','m7','m7b5','dim7','mMaj7'],'Adds & sixths':['add9','madd9','6','m6','69','add11','add13'],'Jazz colours':['maj7','6','7','m7','m6','m7b5','7sus4','9','m9','13','7b9','7alt']},ml:'Voicing',modes:[['close','Block'],['arp','Arpeggio, then block'],['inv','Random inversions'],['jazz','Bass + rootless']],
   gen(set,m){const q=rnd(set),c={r:ROOTS[ri12()],q};let up=voice(c,'close',null).up.slice(),bass=null;
    if(m==='inv'){const k=Math.floor(Math.random()*up.length);for(let i=0;i<k;i++){up.sort((a,b)=>a-b);up[0]+=12}up.sort((a,b)=>a-b);if(avg(up)>68)up=up.map(x=>x-12)}
    if(m==='jazz'&&!Q[q].h&&ivs(c).length>3){const v=voice(c,'rootless',null);up=v.up;bass=v.bass}
@@ -744,19 +819,26 @@ function earAct(a,v){const e=st.ear,ex=EX[e.ex];switch(a){
  case'eclear':e.stats={};es.n=es.ok=es.k=es.best=0;eStats();break}}
 
 /* legend */
-const LEGC=[['maj','Major triad'],['min','Minor triad (also C–)'],['dim','Diminished triad'],['aug','Augmented triad'],['sus2','2nd replaces the 3rd'],['sus4','4th replaces the 3rd'],['6','Major 6th'],['maj7','Major 7th (also CΔ7)'],['7','Dominant 7th'],['m7','Minor 7th (also C–7)'],['m6','Minor 6th'],['mMaj7','Minor-major 7th (also C–Δ7)'],['m7b5','Half-diminished (also Cø7)'],['dim7','Diminished 7th (also Cdim7)'],['9','Dominant 9th: a 7th chord plus the 9th'],['maj9','Major 9th'],['m9','Minor 9th'],['13','Dominant 13th: 1 3 ♭7 9 13, the 11th left out'],['7b9','Dominant with a ♭9'],['7#9','Dominant with a ♯9'],['7#11','Lydian dominant, ♯11 on top'],['7alt','Altered: ♭9 ♯9 ♯11 ♭13 in any mix'],['7#5','Augmented 7th (also C7+)'],['7sus4','Suspended dominant'],['maj7#11','Lydian major 7th'],['maj7#5','Augmented major 7th (also CΔ+)']];
+const LEGC=[['maj','Major triad'],['min','Minor triad (also C–)'],['dim','Diminished triad'],['aug','Augmented triad'],['sus2','2nd replaces the 3rd'],['sus4','4th replaces the 3rd'],['6','Major 6th'],['maj7','Major 7th (also CΔ7)'],['7','Dominant 7th'],['m7','Minor 7th (also C–7)'],['m6','Minor 6th'],['mMaj7','Minor-major 7th (also C–Δ7)'],['m7b5','Half-diminished (also Cø7)'],['dim7','Diminished 7th (also Cdim7)'],['9','Dominant 9th: a 7th chord plus the 9th'],['maj9','Major 9th'],['m9','Minor 9th'],['13','Dominant 13th: 1 3 ♭7 9 13, the 11th left out'],['7b9','Dominant with a ♭9'],['7#9','Dominant with a ♯9'],['7#11','Lydian dominant, ♯11 on top'],['7alt','Altered: ♭9 ♯9 ♯11 ♭13 in any mix'],['7#5','Augmented 7th (also C7+)'],['7sus4','Suspended dominant'],['maj7#11','Lydian major 7th'],['maj7#5','Augmented major 7th (also CΔ+)'],['5','Power chord: root and 5th, no 3rd'],['majb5','Major triad with a flat 5th'],['add9','Triad plus the 9th, no 7th'],['m69','Minor six nine'],['add13b5','Triad with flat 5th plus the 13th, no 7th'],['maj13#11','Lydian major 13th'],['9sus4','Suspended 9th'],['7b9b13','Altered: flat 9th and flat 13th'],['m11','Minor 11th'],['dimMaj7','Diminished triad with a major 7th']];
 const LTAB=rows=>`<table class="lt"><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i===0&&r.cls?` class="${r.cls}"`:''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 function buildLegend(){const C0=ROOTS[0];
  const chords=LEGC.map(([q,t])=>{const c={r:C0,q};return[symH(c),t,`<span class="nt">${ivs(c).map(i=>spell(c,i)).join(' ')}</span>`]});
  const sg=(a)=>a.map(([x,t])=>{const r=[x,t];r.cls='sg';return r});
  $('#legBody').innerHTML=`
  <section class="full"><h3>Chord symbols (songbook style)</h3><p class="note" style="margin-top:0">The big letter is the root. Raised small text is the chord type and its extensions. Example notes are in C.</p><div class="scroll" style="columns:2 360px;column-gap:28px">${LTAB(chords.map(r=>[r[0],r[1]+'<br>'+r[2]]))}</div></section>
- <section><h3>Accidentals and chord signs</h3>${LTAB(sg([['♭','Flat: one half step lower'],['♯','Sharp: one half step higher'],['𝄫','Double flat: two half steps lower'],['𝄪','Double sharp: two half steps higher'],['♮','Natural: cancels a flat or sharp'],['m or –','Minor'],['maj or Δ','Major 7th'],['°','Diminished'],['ø','Half-diminished (m7♭5)'],['+','Augmented (raised 5th)'],['sus','Suspended: no 3rd'],['alt','Altered tensions'],['( )','Added or optional notes']]))}</section>
+ <section><h3>Accidentals and chord signs</h3>${LTAB(sg([['♭','Flat: one half step lower'],['♯','Sharp: one half step higher'],['𝄫','Double flat: two half steps lower'],['𝄪','Double sharp: two half steps higher'],['♮','Natural: cancels a flat or sharp'],['m or –','Minor'],['maj or Δ','Major 7th'],['°','Diminished'],['ø','Half-diminished (m7♭5)'],['+','Augmented (raised 5th)'],['sus','Suspended: no 3rd'],['alt','Altered tensions'],['( )','Changes to the basic chord: C7(♭9), Cadd13(♭5)'],['add','Extra note without the 7th: Cadd9 = C E G D'],['/','Slash: the note after it is the bass. Gm7/D = Gm7 over D'],['inversion','1st: 3rd in bass, 2nd: 5th in bass, 3rd: 7th in bass'],['6/9','Sixth chord with an added 9th (not a slash chord)']]))}</section>
  <section><h3>Colours</h3>${LTAB([[chip('Root','','r'),'The note the chord or scale is built on (R)'],[chip('Guide tones','','g'),'3rd and 7th (or 6th): they decide the chord type. On the guide-tone chart, the top line is blue and the lower line is black'],[chip('Fifth','','c'),'The 5th: usually optional'],[chip('Tension','','t'),'9, 11, 13 and altered notes: colour on top'],[chip('Scale note','','s'),'Other notes of a scale'],[chip('Changed chord','','r'),'Red chord symbols on the chart are substitutes']])}</section>
  <section><h3>Intervals and degrees</h3>${LTAB(sg([['R / 1','Root'],['2 / 9','Second; called 9 an octave up'],['♭3 / 3','Minor or major 3rd'],['4 / 11','Fourth; called 11 an octave up'],['♭5 ♯4 ♯11','Tritone: half an octave'],['5 / ♯5','Perfect or augmented 5th'],['6 / 13','Sixth; called 13 an octave up'],['♭7','Minor 7th (dominant and minor chords)'],['7','Major 7th'],['𝄫7','Diminished 7th (sounds like a 6th)'],['m2 M2 … P8','Ear training: minor, major, perfect; TT = tritone']]))}</section>
  <section><h3>Roman numerals</h3>${LTAB(sg([['I IV V','Upper case: major or dominant chord on that degree'],['ii iii vi','Lower case: minor chord'],['ø7 °7','Half-diminished, diminished'],['♭VII ♭II','Chord built on a lowered degree (♭VII = B♭ in C)'],['♯I°7','Diminished chord on the raised root'],['V7/ii','"Five of two": the dominant that leads to ii'],['→','Moves to, resolves to'],['was G7','The chord written before you substituted it']]))}</section>
  <section><h3>Scales</h3>${LTAB(sg([['W','Whole step (2 semitones)'],['H','Half step (1 semitone)'],['W+H','Augmented 2nd (3 semitones)'],['2W','Major 3rd gap (4 semitones)'],['do re mi','Movable solfège: do ra re me mi fa fi sol le la te ti = 1 ♭2 2 ♭3 3 4 ♯4 5 ♭6 6 ♭7 7']]))}</section>
  <section><h3>Guitar</h3>${LTAB(sg([['e B G D A E','Strings, thinnest (top line) to thickest'],['8','Number beside a chord box: the fret of its first row'],['×','Do not play this string'],['○','Open string'],['Root 6','Root on the 6th (low E) string; Root 5 = on the A string'],['R–7–3','Order of the notes from the lowest string up']]))}</section>`}
+
+/* colour themes */
+const PALS=[['bluenote','Blue Note'],['bossa','Bossa Nova'],['sakura','Sakura 桜 (cherry blossom)'],['matcha','Matcha 抹茶 (green tea)'],['vinyl','Vintage Vinyl'],['midnight','Midnight Club']];
+function applyTheme(){const r=document.documentElement,u=st.ui;if(u.pal&&u.pal!=='bluenote')r.dataset.pal=u.pal;else r.removeAttribute('data-pal');if(u.mode==='light'||u.mode==='dark')r.dataset.theme=u.mode;else if(r.dataset.ourMode)r.removeAttribute('data-theme');r.dataset.ourMode=u.mode;
+ $('#thSw').innerHTML=PALS.map(([id,n])=>`<button class="sw" data-act="pal" data-v="${id}" aria-pressed="${(u.pal||'bluenote')===id}"><span class="swp" data-pal="${id}"><i class="r"></i><i class="g"></i><i class="t"></i></span>${n}</button>`).join('');
+ seg($('#thMode'),[['auto','Auto'],['light','Light'],['dark','Dark']],u.mode||'auto','tmode');for(const id of ['#cKb','#shKb','#sbKb','#scKb','#eKb']){const e=$(id);if(e&&e._a)kb(e,...e._a)}for(const id of ['#shGt','#sbGt']){const e=$(id);if(e&&e._chs)drawGT(e,e._chs)}}
+function themePop(open){const p=$('#thPop'),b=document.querySelector('.thbtn');p.hidden=!open;b.setAttribute('aria-expanded',String(open))}
 
 /* routing and events */
 const VIEWS={chords:rChords,shells:rShells,subs:rSubs,scales:rScales,ear:rEar,drills:rDrills};
@@ -764,13 +846,16 @@ function route(){stopAll();clearTimeout(eAuto);curInst='epiano';let v=location.h
 for(const id of ['#shK','#sbK'])keyOpts($(id));
 $('#shP').innerHTML=SHP.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');$('#sbP').innerHTML=PROGS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='shK'){st.sh.k=+t.value;rShells()}else if(t.id==='shP'){st.sh.p=+t.value;st.sh.sel=0;rShells()}else if(t.id==='sbK'){st.sb.k=+t.value;rSubs()}else if(t.id==='sbP'){st.sb.p=+t.value;st.sb.picks=null;st.sb.sel=0;rSubs()}else if(t.id==='sbV'){st.sb.v=t.value;rSubs()}else if(t.dataset.bar){st.sb.picks[+t.dataset.bar]=+t.value;st.sb.sel=+t.dataset.bar;rSubs()}save()});
+$('#cBo').addEventListener('change',e=>{if(e.target.value){st.c.bs=e.target.value;rChords();playV(cV);save()}});
+$('#cForm').addEventListener('submit',e=>{e.preventDefault();const r=parseChord($('#cType').value);const msg=$('#cTypeMsg');if(!r||r.r<0){msg.textContent='Could not read that chord. Try a root letter plus a type, like Eadd13(b5), Gm7/D or Bb13#11.';return}st.c.r=r.r;st.c.q=r.q;st.c.bs=r.bs;rChords();playV(cV);save();const b=bassInfo({r:ROOTS[r.r],q:r.q},r.bs);msg.textContent='Showing '+name({r:ROOTS[r.r],q:r.q})+(b?'/'+nm(b.n):'')+'.'});
 $('#sbT').addEventListener('input',e=>{st.sb.bpm=+e.target.value;$('#sbTo').textContent=st.sb.bpm+' bpm';save()});
-document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){const a=ctx();tone(+m.dataset.m,a.currentTime+.01,.7,.4);return}
+document.addEventListener('click',e=>{if(!$('#thPop').hidden&&!e.target.closest('#thPop,.thbtn'))themePop(false);const m=e.target.closest('[data-m]');if(m){const a=ctx();tone(+m.dataset.m,a.currentTime+.01,.7,.4);return}
  if(e.target.closest('select'))return;const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;if(a[0]==='e'){earAct(a,v);save();return}
  switch(a){
+ case'theme':themePop($('#thPop').hidden);break;case'pal':st.ui.pal=v;applyTheme();break;case'tmode':st.ui.mode=v;applyTheme();break;
  case'legend':{const d=$('#legend');if(d.showModal)d.showModal();else d.setAttribute('open','');break}case'legclose':$('#legend').close?$('#legend').close():$('#legend').removeAttribute('open');break;
  case'cplay':playV(cV);break;case'carp':playV(cV,1);break;
- case'cvo':st.c.v=v;rChords();playV(cV);break;case'croot':st.c.r=+v;rChords();playV(cV);break;case'cq':st.c.q=v;rChords();playV(cV);break;case'csh':st.c.sh=v;rChords();break;
+ case'cvo':st.c.v=v;rChords();playV(cV);break;case'croot':st.c.r=+v;rChords();playV(cV);break;case'cq':st.c.q=v;rChords();playV(cV);break;case'cbs':st.c.bs=v;rChords();playV(cV);break;case'csh':st.c.sh=v;rChords();break;
  case'goscale':st.sc.r=st.c.r;st.sc.id=v;location.hash='#scales';break;case'gochord':st.c.r=st.sc.r;st.c.q=v;location.hash='#chords';break;
  case'shpat':st.sh.pat=v;rShells();break;case'shsel':st.sh.sel=+v;rShells();playV(shV[+v]);break;
  case'shplay':playSeq(shSeq.map(c=>({c,b:4})),96,'shell',(k,vv)=>{st.sh.sel=k;document.querySelectorAll('.card').forEach((el,j)=>{el.classList.toggle('now',j===k);el.classList.toggle('sel',j===k)});kb($('#shKb'),36,76,marksFor(vv))},()=>false);break;
@@ -784,7 +869,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m)
 document.addEventListener('keydown',e=>{if(!$('#v-ear').classList.contains('on')||e.target.closest('select,input')||!eq)return;if(e.key===' '){e.preventDefault();eq.play()}else if(e.key==='Enter'){e.preventDefault();eNew()}else if(e.key==='Backspace'){e.preventDefault();earAct('eundo')}else if(/^[1-9]$/.test(e.key)&&eq.set[+e.key-1])ePick(eq.set[+e.key-1])});
 document.addEventListener('keydown',e=>{if(!$('#v-drills').classList.contains('on')||e.target.closest('select,input'))return;if(/^[1-4]$/.test(e.key)&&cur&&+e.key<=cur.opts.length)answer(+e.key-1);else if(e.key==='Enter'&&ans){e.preventDefault();newQ()}});
 for(const id of ['#cKb','#shKb','#sbKb','#scKb','#eKb'])kro.observe($(id));for(const id of ['#shGt','#sbGt'])gro.observe($(id));
-window.addEventListener('hashchange',route);buildLegend();$('#legend').addEventListener('click',e=>{if(e.target.id==='legend')e.target.close()});route();
+window.addEventListener('hashchange',route);buildLegend();applyTheme();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thPop').hidden)themePop(false)});$('#legend').addEventListener('click',e=>{if(e.target.id==='legend')e.target.close()});route();
 window.__t={EX,eSet,ePick,get eq(){return eq},nm,ROOTS,T,I,P,Q,name,ivs,guide,spell,voice,subs,harmonize,guitarLine,SHAPES,mk,PROGS,SHP,rn,SC,shapeOf};
 }
 </script>
