@@ -318,13 +318,13 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 </div></section>
 <section class="view" id="v-ear"><div class="wrap">
 <h2>Ear training</h2>
-<p class="lede">Eight exercises in the style of Tone Dear: hear it, name it, then see it on the keyboard. Choose which answers are in play; the ones you miss most rise to the top of your weak spots. Space replays, Enter moves on, number keys answer, Backspace undoes.</p>
+<p class="lede">Eight exercises in the style of Tone Dear: hear it, name it, then see it on the keyboard. Choose which answers are in play; the ones you miss most rise to the top of your weak spots. Press Play (or Space) to hear each question; Enter moves on, number keys answer, Backspace undoes.</p>
 <div class="seg" id="eEx" style="margin-bottom:16px"></div>
 <div class="quiz">
  <div class="q">
   <p class="qt" id="eQ"></p>
   <div class="slots" id="eSlots"></div>
-  <div class="row" style="justify-content:center;margin-bottom:18px"><button class="btn pri" data-act="eplay">Play again</button><button class="btn" data-act="eref" id="eRef">Reference</button><button class="btn" data-act="eundo" id="eUndo">Undo</button><button class="btn" data-act="enext">Next</button></div>
+  <div class="row" style="justify-content:center;margin-bottom:18px"><button class="btn pri" data-act="eplay" id="ePlay">Play</button><button class="btn" data-act="eref" id="eRef">Reference</button><button class="btn" data-act="eundo" id="eUndo">Undo</button><button class="btn" data-act="enext">Next</button></div>
   <div class="pad" id="eAns"></div>
   <div class="fb" id="eFb"></div>
   <div class="kb ekb" id="eKb"></div>
@@ -811,8 +811,8 @@ const EX={
 let eq=null,eAuto=null;const es={n:0,ok:0,k:0,best:0};
 const eAvail=()=>{const e=st.ear;return e.ex==='prog'?PT[e.mode.prog]:EX[e.ex].all};
 const eSet=()=>{const e=st.ear,av=eAvail();let s=av.filter(x=>e.inc[e.ex].includes(x));if(e.ex==='prog'){const ton=e.mode.prog==='tri'?'I':'Imaj7';if(!s.includes(ton))s=[ton,...s]}return s};
-function eNew(){clearTimeout(eAuto);stopAll();const e=st.ear,ex=EX[e.ex],set=eSet(),need=ex.steps===3?3:2;
- if(set.length<need){eq=null;eRenderQ();return}eq={...ex.gen(set,e.mode[e.ex]),ex:e.ex,set,got:[],done:false};eq.steps=eq.steps||ex.steps||eq.ans.length;eRenderQ();{const q=eq;loadInst(curInst).then(()=>setTimeout(()=>{if(eq===q)q.play()},120))}}
+function eNew(autoplay=true){clearTimeout(eAuto);stopAll();const e=st.ear,ex=EX[e.ex],set=eSet(),need=ex.steps===3?3:2;
+ if(set.length<need){eq=null;eRenderQ();return}eq={...ex.gen(set,e.mode[e.ex]),ex:e.ex,set,got:[],done:false,played:false};eq.steps=eq.steps||ex.steps||eq.ans.length;const raw=eq.play;eq.play=()=>{eq.played=true;const b=$('#ePlay');if(b)b.textContent='Play again';raw()};eRenderQ();{const q=eq;loadInst(curInst).then(()=>{if(autoplay)setTimeout(()=>{if(eq===q)q.play()},120)})}}
 function eRenderQ(){const e=st.ear,ex=EX[e.ex];clearTimeout(eAuto);
  if(!eq){$('#eQ').textContent='Choose more answers to start: at least two (three for progressions).';$('#eSlots').innerHTML='';$('#eAns').innerHTML='';$('#eFb').textContent='';kb($('#eKb'),36,83,new Map());return}
  $('#eQ').textContent=ex.q+(eq.key?` Key of ${nm(eq.key)}${eq.minor?' minor':' major'}; press "Hear the key" for its chords.`:'');const L=x=>esc(ex.lab(x)[0]);
@@ -820,7 +820,7 @@ function eRenderQ(){const e=st.ear,ex=EX[e.ex];clearTimeout(eAuto);
  $('#eAns').className='pad'+(ex.wide?' wide':'');
  $('#eAns').innerHTML=eq.set.map((x,i)=>{const [a,b]=ex.lab(x);let cl='';if(eq.done&&eq.steps===1){if(x===eq.ans[0])cl='ok';else if(x===eq.got[0])cl='no'}return`<button class="${cl}" data-act="eans" data-v="${esc(x)}"${eq.done?' disabled':''}>${i<9?`<span class="kn">${i+1}</span>`:''}<b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:''}</button>`}).join('');
  $('#eFb').textContent=eq.done?(eq.got.every((g,i)=>g===eq.ans[i])?'Right. ':'Not quite. ')+eq.info:'';
- $('#eUndo').style.display=eq.steps>1&&!eq.done?'':'none';$('#eRef').textContent=eq.refLab||'Reference';
+ $('#eUndo').style.display=eq.steps>1&&!eq.done?'':'none';$('#eRef').textContent=eq.refLab||'Reference';$('#ePlay').textContent=eq.played?'Play again':'Play';
  kb($('#eKb'),36,83,eq.done&&eq.mk?eq.mk:new Map())}
 function ePick(x){if(!eq||eq.done||!eq.set.includes(x))return;eq.got.push(x);
  if(eq.got.length===eq.steps){eq.done=true;const S=st.ear.stats[eq.ex]||(st.ear.stats[eq.ex]={});eq.ans.forEach((a,i)=>{const r=S[a]||(S[a]={n:0,ok:0});r.n++;if(eq.got[i]===a)r.ok++});const all=eq.got.every((g,i)=>g===eq.ans[i]);es.n++;if(all){es.ok++;es.k++;es.best=Math.max(es.best,es.k)}else es.k=0;save();eRenderQ();eStats();if(all&&st.ear.auto)eAuto=setTimeout(eNew,1400);return}
@@ -833,13 +833,13 @@ function rEar(){const e=st.ear,ex=EX[e.ex],m=e.mode[e.ex];if(!e.inc[e.ex])e.inc[
  $('#eInc').innerHTML=eAvail().map(x=>`<button aria-pressed="${e.inc[e.ex].includes(x)}" data-act="einc" data-v="${esc(x)}">${esc(ex.lab(x)[0])}</button>`).join('');
  const pre=typeof ex.pre==='function'?ex.pre(m):ex.pre;$('#ePre').innerHTML=Object.keys(pre).map(k=>`<button class="btn" data-act="epre" data-v="${esc(k)}">${esc(k)}</button>`).join('');
  seg($('#eAuto'),[['1','On'],['0','Off']],e.auto?'1':'0','eauto');seg($('#eInst'),INSTS,e.inst||'epiano','einst');curInst=e.inst||'epiano';setWet();loadInst(curInst);sndNote();eStats();
- if(!eq||eq.ex!==e.ex)eNew();else eRenderQ()}
+ if(!eq||eq.ex!==e.ex)eNew(false);else eRenderQ()}
 function earAct(a,v){const e=st.ear,ex=EX[e.ex];switch(a){
  case'eex':e.ex=v;eq=null;rEar();break;case'eans':ePick(v);break;case'eplay':eq&&eq.play();break;case'eref':eq&&eq.ref&&eq.ref();break;case'enext':eNew();break;
  case'eundo':if(eq&&!eq.done){eq.got.pop();eRenderQ()}break;
  case'einc':{const l=e.inc[e.ex],i=l.indexOf(v);if(i>=0)l.splice(i,1);else l.push(v);eq=null;rEar();break}
  case'epre':{const pre=typeof ex.pre==='function'?ex.pre(e.mode[e.ex]):ex.pre;e.inc[e.ex]=[...new Set([...e.inc[e.ex].filter(x=>!eAvail().includes(x)),...pre[v]])];eq=null;rEar();break}
- case'emode':e.mode[e.ex]=v;eq=null;rEar();break;case'einst':e.inst=v;rEar();if(eq){const q=eq;loadInst(v).then(()=>{if(eq===q)q.play()})}break;case'eauto':e.auto=v==='1';rEar();break;
+ case'emode':e.mode[e.ex]=v;eq=null;rEar();break;case'einst':e.inst=v;rEar();if(eq&&eq.played){const q=eq;loadInst(v).then(()=>{if(eq===q)q.play()})}else loadInst(v);break;case'eauto':e.auto=v==='1';rEar();break;
  case'eclear':e.stats={};es.n=es.ok=es.k=es.best=0;eStats();break}}
 
 /* legend */
