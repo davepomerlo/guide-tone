@@ -41,3 +41,7 @@ so old cached icons are cleared.
   **Google Play Store** (needs a Google Play developer account, which has a one-time fee) and the
   **Microsoft Store**. Store versions load your GitHub Pages site, so they also update automatically,
   with no need to resubmit to the store for content changes.
+
+## Sound credits
+
+The instrument sounds are recorded samples: the Salamander Grand Piano (CC BY 3.0, Alexander Holm) and the Musyng Kite soundfont (CC BY-SA 3.0). Details are in `SOUND-CREDITS.md`. The `sounds/` folder must be uploaded along with `index.html`.
