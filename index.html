@@ -334,7 +334,7 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
   <div><h3>Answers in play</h3><div class="row" id="ePre" style="margin-bottom:10px"></div><div class="seg" id="eInc"></div></div>
   <div><h3 id="eMl"></h3><div class="seg" id="eMode"></div></div>
   <div><h3>Sound</h3><div class="seg" id="eInst"></div><p class="note" id="eSnd" style="margin:8px 0 0"></p></div>
-  <div><h3>Auto-advance when right</h3><div class="seg" id="eAuto"></div></div>
+  <div><h3>Next question automatically when right</h3><div class="seg" id="eAuto"></div></div>
   <div><h3>Weak spots</h3><div id="eWeak"></div></div>
   <button class="btn" data-act="eclear">Reset ear stats</button>
  </div>
@@ -609,8 +609,9 @@ function subs(c,nx){const o=[{id:'o',lab:'Original',ch:[c],why:'The chord as wri
 const rn=(c,k)=>{const d=((c.r.l-k.l)%7+7)%7;let a=md(c.r.pc-k.pc)-NAT[d];if(a>6)a-=12;if(a<-6)a+=12;const R=['I','II','III','IV','V','VI','VII'][d],q=c.q,lo=['m7','m9','m6','mMaj7','m7b5','dim7'].includes(q),sf={maj7:'maj7','6':'6',maj9:'maj9','maj7#11':'maj7♯11','maj7#5':'+maj7','7':'7','9':'9','13':'13','7b9':'7♭9','7#9':'7♯9','7#11':'7♯11','7alt':'7alt','7#5':'+7','7sus4':'7sus',m7:'7',m9:'9',m6:'6',mMaj7:'(maj7)',m7b5:'ø7',dim7:'°7'}[q]||'';return(a<0?'♭'.repeat(-a):'♯'.repeat(a))+(lo?R.toLowerCase():R)+sf};
 
 /* state */
-let st={ui:{pal:'bluenote',mode:'auto'},c:{r:7,q:'13',v:'rootless',sh:'all',bs:'r'},sh:{k:0,p:0,pat:'6',sel:1},sb:{k:0,p:2,v:'shell',bpm:110,picks:null,sel:3},sc:{r:2,id:'hirajoshi'},dr:{t:'name',stats:{},best:0},ear:{ex:'int',auto:true,inst:'epiano',stats:{},inc:{int:['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'],chord:['maj7','7','m7','m7b5','dim7','mMaj7'],scale:['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'],prog:['I','IV','V','vi','ii','Imaj7','ii7','V7','vi7','VI7','♭II7'],pp:['C','D','E','F','G','A','B'],deg:['1','2','3','4','5','6','7'],ctx:['1','2','3','4','5','6','7'],mel:['1','2','3','4','5','6','7']},mode:{int:'up',chord:'close',scale:'updown',prog:'jazz',pp:'one',deg:'maj',ctx:'auto',mel:'4'}}};
+let st={ui:{pal:'bluenote',mode:'auto'},c:{r:7,q:'13',v:'rootless',sh:'all',bs:'r'},sh:{k:0,p:0,pat:'6',sel:1},sb:{k:0,p:2,v:'shell',bpm:110,picks:null,sel:3},sc:{r:2,id:'hirajoshi'},dr:{t:'name',stats:{},best:0},ear:{ex:'int',auto:false,inst:'epiano',stats:{},inc:{int:['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'],chord:['maj7','7','m7','m7b5','dim7','mMaj7'],scale:['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'],prog:['I','IV','V','vi','ii','Imaj7','ii7','V7','vi7','VI7','♭II7'],pp:['C','D','E','F','G','A','B'],deg:['1','2','3','4','5','6','7'],ctx:['1','2','3','4','5','6','7'],mel:['1','2','3','4','5','6','7']},mode:{int:'up',chord:'close',scale:'updown',prog:'jazz',pp:'one',deg:'maj',ctx:'auto',mel:'4'}}};
 try{const s=JSON.parse(localStorage.getItem('changes-v1'));if(s)for(const k in st)Object.assign(st[k],s[k]||{})}catch(e){}
+if(!st.ear.autoV2){st.ear.auto=false;st.ear.autoV2=1}
 const save=()=>{try{localStorage.setItem('changes-v1',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const chip=(t,s,cls,act)=>act?`<button class="chip ${cls}" ${act}>${t}${s?` <small>${s}</small>`:''}</button>`:`<span class="chip ${cls}">${t}${s?` <small>${s}</small>`:''}</span>`;
@@ -799,14 +800,14 @@ const EX={
    return{ans:seq.slice(1),given:[ton],play(){const b=newBus(),t=t0();vs.forEach((v,i)=>{tone(v.bass,t+i*1.1,1,.45,b);v.up.forEach(x=>tone(x,t+i*1.1,1,.2,b))})},ref:()=>{const b=newBus(),t=t0();tone(vs[0].bass,t,1.4,.45,b);vs[0].up.forEach(x=>tone(x,t,1.4,.2,b))},refLab:'Tonic chord',mk:chordMk(chs[3],[vs[3].bass,...vs[3].up]),info:`In ${nm(key)}: ${chs.map(name).join(' → ')}. The keyboard shows the last chord.`}}},
  pp:{n:'Perfect pitch',q:'Name the note.',all:SH,lab:x=>[x],pre:{'C D E':['C','D','E'],'White keys':['C','D','E','F','G','A','B'],'All 12':SH},ml:'Range',modes:[['one','Middle octave'],['wide','Three octaves']],
   gen(set,m){const a=rnd(set),pc=SH.indexOf(a),n=m==='one'?60+pc:48+pc+12*Math.floor(Math.random()*3);return{ans:[a],play(){const b=newBus();tone(n,t0(),1.5,.4,b)},ref:()=>{const b=newBus();tone(60,t0(),1.2,.4,b)},refLab:'Reference C',mk:noteMk([n]),info:`It was ${a}${Math.floor(n/12)-1}.`}}},
- deg:{n:'Scale degrees',q:'After the cadence, which scale degree is the note?',all:DEGS,lab:degLab,pre:DEGPRE,ml:'Key',modes:[['maj','Major key'],['min','Minor key']],
-  gen(set,m){const f=funcQ(set,1,m==='min'),d=rnd(set),n=f.tm+I(d).s;return{...f,ans:[d],play(){const b=newBus(),t=cadence(b,f.key,f.minor,t0());tone(n,t,1.4,.42,b)},mk:noteMk([f.tm,n],['r','g']),info:`Key of ${nm(f.key)}${f.minor?' minor':''}: the note was ${nm(T(f.key,I(d)))}, degree ${DL(d)} (${SOL[DEGS.indexOf(d)]}).`}}},
- ctx:{n:'Intervals in context',q:'After the cadence, name the scale degree of each note.',all:DEGS,lab:degLab,steps:2,pre:DEGPRE,ml:'Key',modes:[['auto','Follow the answers'],['maj','Major'],['min','Minor']],
+ deg:{n:'Scale degrees',q:'Which scale degree is the note?',all:DEGS,lab:degLab,pre:DEGPRE,ml:'Key',modes:[['maj','Major key'],['min','Minor key']],
+  gen(set,m){const f=funcQ(set,1,m==='min'),d=rnd(set),n=f.tm+I(d).s;return{...f,ans:[d],play(){const b=newBus(),t=t0();tone(n,t,1.4,.42,b)},mk:noteMk([f.tm,n],['r','g']),info:`Key of ${nm(f.key)}${f.minor?' minor':''}: the note was ${nm(T(f.key,I(d)))}, degree ${DL(d)} (${SOL[DEGS.indexOf(d)]}).`}}},
+ ctx:{n:'Intervals in context',q:'Name the scale degree of each note.',all:DEGS,lab:degLab,steps:2,pre:DEGPRE,ml:'Key',modes:[['auto','Follow the answers'],['maj','Major'],['min','Minor']],
   gen(set,m){const f=funcQ(set,2,m==='auto'?undefined:m==='min'),a=rnd(set),b2=rnd(set.filter(x=>x!==a)),n1=f.tm+I(a).s,n2=f.tm+I(b2).s,s=Math.abs(n2-n1);
-   return{...f,ans:[a,b2],play(){const b=newBus(),t=cadence(b,f.key,f.minor,t0());tone(n1,t,.8,.42,b);tone(n2,t+.85,1.2,.42,b)},mk:noteMk([n1,n2],['g','t']),info:`${nm(T(f.key,I(a)))} (${DL(a)}) to ${nm(T(f.key,I(b2)))} (${DL(b2)}): a ${INTV[s-1][1]} ${n2>n1?'up':'down'}, in ${nm(f.key)}${f.minor?' minor':''}.`}}},
- mel:{n:'Melodic dictation',q:'After the cadence, write the melody as scale degrees.',all:DEGS,lab:degLab,pre:DEGPRE,ml:'Length',modes:[['3','3 notes'],['4','4 notes'],['5','5 notes']],
+   return{...f,ans:[a,b2],play(){const b=newBus(),t=t0();tone(n1,t,.8,.42,b);tone(n2,t+.85,1.2,.42,b)},mk:noteMk([n1,n2],['g','t']),info:`${nm(T(f.key,I(a)))} (${DL(a)}) to ${nm(T(f.key,I(b2)))} (${DL(b2)}): a ${INTV[s-1][1]} ${n2>n1?'up':'down'}, in ${nm(f.key)}${f.minor?' minor':''}.`}}},
+ mel:{n:'Melodic dictation',q:'Write the melody as scale degrees.',all:DEGS,lab:degLab,pre:DEGPRE,ml:'Length',modes:[['3','3 notes'],['4','4 notes'],['5','5 notes']],
   gen(set,m){const L=+m,f=funcQ(set,L),ds=set.slice().sort((a,b)=>I(a).s-I(b).s);const st0=ds.filter(x=>['1','3','5','b3'].includes(x));let k=ds.indexOf(st0.length?rnd(st0):ds[0]);const mel=[];for(let i=0;i<L;i++){mel.push(ds[k]);const j=rnd([-2,-1,-1,1,1,2]);let nk=k+j;if(nk<0||nk>=ds.length)nk=k-j;k=Math.min(ds.length-1,Math.max(0,nk))}const ns=mel.map(d=>f.tm+I(d).s);
-   return{...f,ans:mel,steps:L,play(){const b=newBus(),t=cadence(b,f.key,f.minor,t0());ns.forEach((x,i)=>tone(x,t+i*.62,.58,.42,b))},mk:noteMk([...new Set(ns)]),info:`In ${nm(f.key)}${f.minor?' minor':''}: ${mel.map(d=>nm(T(f.key,I(d)))).join(' ')} = ${mel.map(DL).join(' ')}.`}}}};
+   return{...f,ans:mel,steps:L,play(){const b=newBus(),t=t0();ns.forEach((x,i)=>tone(x,t+i*.62,.58,.42,b))},mk:noteMk([...new Set(ns)]),info:`In ${nm(f.key)}${f.minor?' minor':''}: ${mel.map(d=>nm(T(f.key,I(d)))).join(' ')} = ${mel.map(DL).join(' ')}.`}}}};
 let eq=null,eAuto=null;const es={n:0,ok:0,k:0,best:0};
 const eAvail=()=>{const e=st.ear;return e.ex==='prog'?PT[e.mode.prog]:EX[e.ex].all};
 const eSet=()=>{const e=st.ear,av=eAvail();let s=av.filter(x=>e.inc[e.ex].includes(x));if(e.ex==='prog'){const ton=e.mode.prog==='tri'?'I':'Imaj7';if(!s.includes(ton))s=[ton,...s]}return s};
@@ -814,7 +815,7 @@ function eNew(){clearTimeout(eAuto);stopAll();const e=st.ear,ex=EX[e.ex],set=eSe
  if(set.length<need){eq=null;eRenderQ();return}eq={...ex.gen(set,e.mode[e.ex]),ex:e.ex,set,got:[],done:false};eq.steps=eq.steps||ex.steps||eq.ans.length;eRenderQ();{const q=eq;loadInst(curInst).then(()=>setTimeout(()=>{if(eq===q)q.play()},120))}}
 function eRenderQ(){const e=st.ear,ex=EX[e.ex];clearTimeout(eAuto);
  if(!eq){$('#eQ').textContent='Choose more answers to start: at least two (three for progressions).';$('#eSlots').innerHTML='';$('#eAns').innerHTML='';$('#eFb').textContent='';kb($('#eKb'),36,83,new Map());return}
- $('#eQ').textContent=ex.q;const L=x=>esc(ex.lab(x)[0]);
+ $('#eQ').textContent=ex.q+(eq.key?` Key of ${nm(eq.key)}${eq.minor?' minor':' major'}; press "Hear the key" for its chords.`:'');const L=x=>esc(ex.lab(x)[0]);
  $('#eSlots').innerHTML=(eq.given||[]).map(g=>`<div class="slot given">${esc(g)}<small>given</small></div>`).join('')+Array.from({length:eq.steps},(_,i)=>{const g=eq.got[i];if(!eq.done)return`<div class="slot">${g?L(g):'?'}</div>`;const ok=g===eq.ans[i];return`<div class="slot ${ok?'ok':'no'}">${L(g)}${ok?'':`<small>was ${L(eq.ans[i])}</small>`}</div>`}).join('');
  $('#eAns').className='pad'+(ex.wide?' wide':'');
  $('#eAns').innerHTML=eq.set.map((x,i)=>{const [a,b]=ex.lab(x);let cl='';if(eq.done&&eq.steps===1){if(x===eq.ans[0])cl='ok';else if(x===eq.got[0])cl='no'}return`<button class="${cl}" data-act="eans" data-v="${esc(x)}"${eq.done?' disabled':''}>${i<9?`<span class="kn">${i+1}</span>`:''}<b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:''}</button>`}).join('');
