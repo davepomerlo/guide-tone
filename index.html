@@ -228,6 +228,28 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 .qg>span{width:9em}
 @media(max-width:820px){.stage,.why,.picks,.quiz{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.qg>span{width:100%}}
+.job{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:1.5px solid var(--jc);color:var(--ink);background:color-mix(in srgb,var(--jc) 14%,var(--bg))}
+.j-home{--jc:var(--blue)}.j-pull{--jc:var(--red)}.j-away{--jc:var(--gold)}.j-link{--jc:var(--mut)}.j-float{--jc:var(--band2)}
+.use{margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 28px}
+.use dt{font-size:14px;color:var(--mut)}.use dd{margin:0;font-weight:500}
+.ctxp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ctxc{font:700 24px/1.2 'Kalam',cursive;color:var(--ink);border-radius:8px}
+.ctxp .ctxc{display:grid;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 14px 4px}
+.ctxc>small{font:500 13px/1.3 'Schibsted Grotesk',sans-serif;color:var(--mut)}
+.ctxc.me .cs{color:var(--red)}
+.ctxc.now{outline:3px solid var(--blue);outline-offset:2px}
+.gbd{padding:16px 20px 28px}
+.ggh{margin:20px 0 8px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.gt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-content:start;align-items:center;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.gt:hover{border-color:var(--ink)}
+.gs{font:700 24px/1.25 'Kalam',cursive}.gj{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.gu{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--mut)}
+.mel{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:4px 16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mr b{font:700 26px/1.1 'Kalam',cursive}.mr small{display:block;font:500 13px/1.4 'Schibsted Grotesk',sans-serif;color:var(--mut)}
+.mr p{margin:0;font:700 18px/1.5 'Kalam',cursive}
+.sepc{color:var(--mut)}
+@media(max-width:600px){.mr{grid-template-columns:52px minmax(0,1fr)}.mr p:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -235,17 +257,19 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 <header class="top"><div class="in"><p class="logo">Guide Tone<span class="tag"> Harmony &amp; Ear Lab</span></p>
 <nav id="nav" aria-label="Sections"><a href="#chords" data-v="chords">Chord<span class="lg"> lab</span></a><a href="#shells" data-v="shells">Shell<span class="lg"> voicing</span>s</a><a href="#subs" data-v="subs">Sub<span class="lg">stitution</span>s</a><a href="#scales" data-v="scales">Scales</a><a href="#ear" data-v="ear">Ear<span class="lg"> training</span></a><a href="#drills" data-v="drills">Drills</a></nav><div class="thpop" id="thPop" hidden role="dialog" aria-label="Colour theme"><h3>Colour theme</h3><div class="swg" id="thSw"></div><h3>Light or dark</h3><div class="seg" id="thMode"></div><p class="note" id="thNote" style="margin:8px 0 0"></p></div><button class="thbtn" data-act="theme" type="button" aria-label="Colour theme" title="Colour theme" aria-expanded="false" aria-controls="thPop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 23 9.8C23 5.5 18 2 12 2Zm-5.5 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><button class="legbtn" data-act="legend" type="button" aria-label="Signs and colours legend" title="Signs &amp; colours">Legend</button></div></header>
 <dialog class="leg" id="legend" aria-labelledby="legT"><div class="leghd"><h2 id="legT">Signs &amp; colours</h2><button data-act="legclose" type="button">Close</button></div><div class="legbd" id="legBody"></div></dialog>
+<dialog class="leg" id="guide" aria-labelledby="gdT"><div class="leghd"><h2 id="gdT">Chord guide</h2><button data-act="guideclose" type="button">Close</button></div><div class="gbd"><div class="seg" id="gTabs" style="margin-bottom:14px"></div><div id="guideBody"></div></div></dialog>
 <main>
 
 <section class="view" id="v-chords"><div class="wrap">
 <h2>Chord lab</h2>
-<p class="lede">Build any chord, including add chords, altered dominants and inversions, see it spelled correctly, and hear it as a close, shell or rootless voicing. Tap any key or fret to hear a single note.</p>
+<p class="lede">Build any chord, including add chords, altered dominants and inversions, see it spelled correctly, learn when to use it, and hear it as a close, shell or rootless voicing. Tap any key or fret to hear a single note.</p>
 <form class="typer" id="cForm" autocomplete="off"><label for="cType">Type a chord</label><div class="row"><input id="cType" type="text" placeholder="e.g. Eadd13(b5), Gm7/D, Bb13#11, F#ø7" spellcheck="false"><button class="btn pri" type="submit">Show</button></div><p class="note" id="cTypeMsg" role="status"></p></form>
 <div class="stage">
  <div><div class="sym" id="cSym"></div><p class="nm" id="cName"></p><div class="chips" id="cNotes"></div>
   <div class="row"><button class="btn pri" data-act="cplay">Play chord</button><button class="btn" data-act="carp">Arpeggiate</button><button class="btn" data-act="cshuf" title="Random chord"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div></div>
  <div class="inst"><div class="kb" id="cKb"></div><div class="row lab"><span>Voicing</span><div class="seg" id="cVo"></div></div><div class="row lab"><span>Bass</span><div class="seg" id="cBs"></div><select id="cBo" aria-label="Any bass note"></select></div></div>
 </div>
+<div class="pan" id="cUse"></div>
 <div class="pan"><div style="margin-bottom:16px"><h3>Root</h3><div class="roots" id="cRoot"></div></div><div><h3>Quality</h3><div id="cQual"></div></div></div>
 <div class="pan"><div class="row between"><h3 style="margin:0">On the guitar</h3><div class="seg" id="cSh"></div></div><div class="fbw" id="cFb"></div></div>
 <div class="g3" id="cInfo"></div>
@@ -606,8 +630,106 @@ function subs(c,nx){const o=[{id:'o',lab:'Original',ch:[c],why:'The chord as wri
  if(nx.r.pc!==c.r.pc){const ap=C(T(nx.r,I('b2')),'7');if(ap.r.pc!==c.r.pc&&!o.some(x=>x.ch.length===1&&x.ch[0].r.pc===ap.r.pc&&x.ch[0].q==='7'))o.push({id:'appr',lab:'Chromatic approach → '+N(c)+' '+N(ap),ch:[c,ap],why:`Spend the second half of the bar on ${N(ap)}, a half step above ${N(nx)}. It is the tritone sub of ${N(nx)}'s own dominant, so it slides straight down into it.`});
   const lt=C(T(nx.r,I('7')),'dim7');if(lt.r.pc!==c.r.pc&&!o.some(x=>x.id==='pdim'||x.id==='dim'))o.push({id:'ltdim',lab:'Leading-tone °7 → '+N(c)+' '+N(lt),ch:[c,lt],why:`${N(lt)} sits a half step below ${N(nx)} and works as its rootless V7♭9. Any chord can be approached this way.`})}
  return o}
-const rn=(c,k)=>{const d=((c.r.l-k.l)%7+7)%7;let a=md(c.r.pc-k.pc)-NAT[d];if(a>6)a-=12;if(a<-6)a+=12;const R=['I','II','III','IV','V','VI','VII'][d],q=c.q,lo=['m7','m9','m6','mMaj7','m7b5','dim7'].includes(q),sf={maj7:'maj7','6':'6',maj9:'maj9','maj7#11':'maj7♯11','maj7#5':'+maj7','7':'7','9':'9','13':'13','7b9':'7♭9','7#9':'7♯9','7#11':'7♯11','7alt':'7alt','7#5':'+7','7sus4':'7sus',m7:'7',m9:'9',m6:'6',mMaj7:'(maj7)',m7b5:'ø7',dim7:'°7'}[q]||'';return(a<0?'♭'.repeat(-a):'♯'.repeat(a))+(lo?R.toLowerCase():R)+sf};
+const rn=(c,k)=>{const d=((c.r.l-k.l)%7+7)%7;let a=md(c.r.pc-k.pc)-NAT[d];if(a>6)a-=12;if(a<-6)a+=12;const R=['I','II','III','IV','V','VI','VII'][d],q=c.q,lo=/b3/.test(Q[q].f),sf={maj7:'maj7','6':'6',maj9:'maj9','maj7#11':'maj7♯11','maj7#5':'+maj7','7':'7','9':'9','13':'13','7b9':'7♭9','7#9':'7♯9','7#11':'7♯11','7alt':'7alt','7#5':'+7','7sus4':'7sus',m7:'7',m9:'9',m6:'6',mMaj7:'(maj7)',m7b5:'ø7',dim7:'°7'}[q]??Q[q].s.replace(/^m(?!aj)/,'');return(a<0?'♭'.repeat(-a):'♯'.repeat(a))+(lo?R.toLowerCase():R)+sf};
 
+/* when to use each chord: jobs | use | goes to | why | watch out | example (scale degrees) */
+const JOBS={home:['Home','Rest. A place where a phrase can stop.'],away:['Away','Leaves home and sets up the pull. Contains the 4th of the key.'],pull:['Pull','Tension that wants to resolve. Usually holds a tritone, the 4th and 7th of the key.'],link:['Connect','A short passing chord. One voice moves by step while the others hold.'],float:['Float','Colour with no strong direction. Good for modal tunes, vamps and intros.']};
+const USE={
+maj:['home','Plain rest in folk, rock, pop and gospel','Anywhere','The 5th and major 3rd are the most stable intervals above the root','Can sound bare between jazz 7th chords','1 maj|4 maj|5 maj|1 maj'],
+min:['home away','Minor rest, or a plain ii, iii or vi','iv, V7 or ♭VI','Only the 3rd differs from major, so it is just as stable but darker','','1 min|4 min|5 7|1 min'],
+dim:['link pull','A quick step between two chords, half a step below the target','The chord a half step above its root','It is a dominant 7th without its root, so it leans upward','Too unstable to rest on','1 maj|#1 dim|2 min|5 7'],
+aug:['link','The 5th is climbing to the next chord','IV, or the 6 chord on the same root','The raised 5th sits a half step below the 3rd of IV','A melody on the natural 5th','1 maj|1 aug|4 maj|1 maj'],
+sus2:['float home','An open, airy chord that is neither major nor minor','The major or minor triad on the same root','With no 3rd, the ear cannot tell major from minor','','1 sus2|1 maj|4 sus2|1 maj'],
+sus4:['pull float','Delaying a major chord for a beat or a bar','The major triad on the same root','The 4th wants to fall a half step to the 3rd','A melody on the major 3rd','5 sus4|5 maj|1 maj'],
+'5':['float home','Distorted guitar, riffs and drones','Anywhere','Root and 5th stay clear under distortion and fit major, minor and most modes','Gives no major or minor information','1 5|b7 5|4 5|1 5'],
+majb5:['pull','A biting triad a half step above the target','The chord a half step below','On ♭II it holds the root and 7th of V','A melody on the natural 5th','2 m7|b2 majb5|1 maj'],
+msharp5:['link','An inner line rising 5, ♯5, 6 over a held minor chord','m6 on the same root','It has the same notes as the major triad a major 3rd below','Sounds like an inversion unless the root stays in the bass','1 min|1 msharp5|1 m6|1 msharp5'],
+'6':['home','A major ending when the melody is on the root','Stays, or on to vi and ii','The 6th avoids the half-step rub between a major 7th and the root','Same notes as the m7 a minor 3rd below, so the bass decides','2 m7|5 7|1 6'],
+'69':['home','A full, settled final chord','Stays','All five notes belong to the major pentatonic, so nothing rubs','','2 m9|5 13|1 69'],
+'6sus4':['float','A soft delay before a major or 6 chord','6 or major on the same root','It has the same notes as IV with an added 9th, over the I bass','A melody on the major 3rd','1 6sus4|1 6|4 maj7|1 6'],
+'69#11':['home float','A last chord with a modern shimmer','Stays','The ♯11 is a whole step above the 3rd, so it glows and does not clash','Too bright for a plain folk or pop ending','2 m9|5 13|1 69#11'],
+add9:['home','Colour in rock and pop without a jazz 7th','IV, V or vi','The 9th adds width but leaves the triad intact','','1 add9|5 maj|6 min|4 add9'],
+add11:['float','Ringing open-string chords on guitar','The plain triad','The 4th and 3rd sound together, which gives a chiming rub','Close voicings: keep the 11th well above the 3rd','1 add11|1 maj|4 add9|1 maj'],
+'add#11':['float','A Lydian colour without the 7th','II major, or the plain triad','The ♯11 is the note that defines Lydian','A melody on the natural 4th','1 add#11|2 maj|1 maj'],
+add13:['home','A 6 chord spread wide','Stays, or vi','Same notes as a 6 chord, with the 6th on top','','4 maj|5 7|1 add13'],
+add13b5:['link away','Pushing from I toward V','V','It is II9 without its root, so it works as the V of V','A melody on the natural 5th','1 maj|1 add13b5|5 maj|1 maj'],
+addb9:['home float','The home chord in flamenco','♭II and back','The ♭9 comes from the Phrygian scale and leans on the root','Outside a Phrygian sound it feels unresolved','4 min|b3 maj|b2 maj|1 addb9'],
+addb13:['pull','V in minor when you do not want a 7th','i','The ♭13 is the minor 3rd of the home chord','The natural 5th rubs, so leave it out if you can','4 m6|5 addb13|1 min'],
+m6:['home away','Minor home in swing and manouche, or iv in a major key','Stays as i; goes to I as iv','As iv in major, its ♭3 is the ♭6 of the key and falls a half step','On a ii chord it already holds the tritone of V7','2 m7b5|5 7b9|1 m6'],
+m69:['home','A rich, settled minor ending','Stays','The 6th and 9th add colour with no pull','A melody on ♭6 or ♭7','2 m7b5|5 7b9|1 m69'],
+madd9:['home','A tender minor chord for ballads and film','♭VI or iv','The 9th sits a half step under the ♭3, which gives a soft ache','','1 madd9|b6 maj7|4 min|1 madd9'],
+madd11:['float home','Open, folk-like minor','♭VII or iv','The 11th is a whole step above the ♭3, so it does not clash','','1 madd11|b7 maj|4 min|1 madd11'],
+madd13:['float home','Dorian minor, spread wide','IV7','The natural 6th is the note that defines Dorian','A melody on ♭6','1 madd13|4 7|1 madd13'],
+maddb13:['float','A dark, cinematic minor chord','iv, or the plain triad','Same notes as the maj7 chord a major 3rd below','The ♭13 rubs against the 5th','1 min|1 maddb13|4 min|1 min'],
+maj7:['home away','The standard jazz I or IV','vi, ii or IV','It holds two linked triads, I and iii, so it rests but still glows','A melody on the root rubs against the 7th','2 m7|5 7|1 maj7'],
+maj9:['home away','A warmer maj7, safe almost everywhere','vi, ii or IV','The 9th is a whole step above the root, so it is always available','','2 m9|5 13|1 maj9'],
+'maj7#11':['away float home','IV in a major key, or a bright last chord','I or V7','On IV the ♯11 is already in the key','A melody on the natural 4th','1 maj9|4 maj7#11|1 maj9'],
+'maj9#11':['float home','A long, bright chord with room to breathe','II7, or stays','The 9th and ♯11 each sit a whole step above a chord tone, so both glow','A melody on the natural 4th','2 m9|5 13|1 maj9#11'],
+maj13:['home','A lush ballad ending','Stays','It holds every major scale note except the 4th, the one that clashes','Too thick in a low register','2 m9|5 13|1 maj13'],
+'maj13#11':['float home','The fullest Lydian colour','Stays','It holds the whole Lydian scale once you add the 5th','Leaves no space for a busy soloist','2 m9|5 13b9|1 maj13#11'],
+maj7b5:['float away','A tense, glassy IV or intro chord','I, or maj7 on the same root','It is the Lydian ♯11 with the 5th left out','A melody on the natural 5th','1 maj7|4 maj7b5|1 maj7'],
+maj7sus2:['float home','An open I with no major 3rd','maj7 on the same root','It is V over the I bass','','1 maj7sus2|4 maj7|1 maj7sus2'],
+maj7sus4:['link pull','Holding the V chord over the home bass','maj7 on the same root','It holds the tritone of V7 above the root of I','A melody on the major 3rd','5 7|1 maj7sus4|1 maj7'],
+'7':['pull home','The standard V, and the home chord in a blues','A 5th down, or a half step down','Its 3rd and 7th form a tritone, and each moves a half step into I','A melody on the 4th','2 m7|5 7|1 maj7'],
+'9':['pull home','A smooth V, funk and blues','A 5th down','The 9th softens the chord and moves by step to the 5th of I','A melody on ♭9 or ♯9','2 m9|5 9|1 maj9'],
+'11':['pull float','A V that blends ii and V','I, or 7 on the same root','It is the chord a whole step below, over the V bass','Leave the 3rd out: it rubs against the 11th','2 m7|5 11|1 maj7'],
+'13':['pull home','A bright V into a major chord','I major','The 13th of V is the 3rd of I, so it is already home','Going to minor: it contradicts the minor 3rd','2 m9|5 13|1 69'],
+'7sus4':['pull float','A gentle V, or a vamp that never resolves','7 on the same root, or I','The 4th replaces the 3rd, so there is no tritone','A melody on the major 3rd','2 m7|5 7sus4|5 7|1 maj7'],
+'9sus4':['pull float','One chord in place of a whole ii–V','I, or 9 on the same root','It is ii7 over the bass of V','A melody on the major 3rd','5 9sus4|5 9sus4|1 maj9'],
+'13sus4':['pull float','Gospel, soul and fusion build-ups','13 on the same root, then I','It is IVmaj7 over the bass of V','A melody on the major 3rd','5 13sus4|5 13|1 maj9'],
+'7sus4b9':['float pull','A dark Phrygian vamp, or V into minor','♭IImaj7, or i','The ♭9 gives the Phrygian colour and the 4th keeps it hanging','A melody on the major 3rd or natural 9','1 7sus4b9|b2 maj7|1 7sus4b9'],
+'7b5':['pull','A V that can also be its own tritone sub','I, or a half step down','It has the same four notes as the 7♭5 chord a tritone away','A melody on the natural 5th','2 m7|5 7b5|1 maj7'],
+'7b9':['pull','V into a minor chord','i, or I for extra bite','The ♭9 falls a half step to the 5th of the next chord','A melody on the natural 9','2 m7b5|5 7b9|1 m6'],
+'7#9':['pull home','Blues-rock home chord, or a gritty V','IV9 in blues; I or i as a V','It holds the major 3rd and the blues ♭3 (spelled ♯9) together','A melody on the natural 9','1 7#9|4 9|1 7#9'],
+'7#11':['pull','♭II7, or a dominant that does not resolve normally','A half step down','On ♭II the ♯11 is the root of V, so it ties back to the key','A melody on the natural 4th','2 m7|b2 7#11|1 maj7'],
+'9#11':['pull','♭VII or ♭II in place of V','I','On ♭VII the ♯11 is the 3rd of I, already home','A melody on the natural 4th','4 m7|b7 9#11|1 maj7'],
+'7b13':['pull','V into minor, less sharp than 7♭9','i','The ♭13 is the minor 3rd of the home chord','The natural 5th rubs against the ♭13','2 m7b5|5 7b13|1 m7'],
+'7alt':['pull','The strongest pull, into major or minor','A 5th down','Every tension sits a half step from a note of the next chord','A melody on the natural 9, 5 or 13','2 m7|5 7alt|1 maj7'],
+'9b5':['pull link','II9 on its way to V','V7','The ♭5 of II falls a half step to the root of V','A melody on the natural 5th','2 9b5|5 7|1 maj7'],
+'13b9':['pull','V into major with one sharp edge','I','The ♭9 pulls down while the 13th is already the 3rd of I','Into minor: the 13th contradicts the minor 3rd','2 m7|5 13b9|1 maj7'],
+'13#9':['pull home','Funk and blues chords that stay put','IV9, or stays','The 13th is sweet and the ♯9 is bluesy, so it is both at once','A melody on the natural 9','1 13#9|4 9|1 13#9'],
+'13#11':['pull','A big, bright ♭VII or ♭II','I','On ♭VII the ♯11 is the 3rd of I and the 13th is its 5th','A melody on the natural 4th','4 m9|b7 13#11|1 maj9'],
+'7b9b13':['pull','V into minor in ballads and bossa','i','♭9 and ♭13 are the ♭6 and ♭3 of the minor key','A melody on the natural 9 or 13','2 m7b5|5 7b9b13|1 m9'],
+'7#9b13':['pull','A heavy V into minor','i','The ♯9 and ♭13 are the ♭7 and ♭3 of the minor key','A melody on the natural 9 or 13','2 m9|5 7#9b13|1 m69'],
+'7b9#9':['pull','A bebop V with both altered 9ths','I or i','The ♯9 falls to the ♭9, which falls to the 5th of I','A melody on the natural 9','2 m7|5 7b9#9|1 6'],
+'7b9#11':['pull','A V that hides its own tritone sub','I or i','It holds the complete ♭II7 chord above the V bass','A melody on the natural 9 or 4','2 m7b5|5 7b9#11|1 m6'],
+'7#9#11':['pull','A modern, angular V','I or i','Its upper notes are the 3rd, 7th, 13th and root of ♭II13','A melody on the natural 9 or 4','2 m7|5 7#9#11|1 maj7'],
+'7b5b9':['pull','V into minor with the 5th lowered','i','Same notes as 7♭9(♯11), only spelled another way','A melody on the natural 5th or 9','2 m7b5|5 7b5b9|1 m6'],
+m7:['away home','ii, iii or vi, or a relaxed minor home','A 4th up, usually to V7','As ii it shares three notes with IV, so it does the same job','','2 m7|5 7|1 maj7'],
+m9:['away home','A smoother ii, vi or i','V7 or V13','The 9th of ii is the 13th of V, so it can stay while the chord changes','On iii the 9th is outside the key','2 m9|5 13|1 maj9'],
+m11:['away float','An open ii, or a one-chord groove','V7, V9sus4, or stays','The 11th is a whole step above the ♭3, so it adds space with no rub','','1 m11|1 m11|4 9|1 m11'],
+m13:['float','A Dorian vamp','IV7, or stays','It holds the whole Dorian scale once you add the 11th','On a ii chord the 13th gives away the 3rd of V7','1 m13|4 9|1 m13'],
+mMaj7:['home link','A dark tonic, or a step in a falling line','m7 or m6 on the same root','The major 7th is the leading tone held against a minor chord','A melody on ♭7','1 min|1 mMaj7|1 m7|1 m6'],
+mMaj9:['home','A mysterious final minor chord','Stays','Root and 5th are stable while the 7th and 9th circle the root','A melody on ♭7','2 m7b5|5 7alt|1 mMaj9'],
+m7add11:['float away','Modal jazz: slide one shape up and down','The same shape a whole step away','Stacked in 4ths it has no clear root, so it can move freely','','2 m7add11|1 m7add11|2 m7add11|1 m7add11'],
+m7b9:['float','A Phrygian vamp, or iii in a major key','♭IImaj7 and back','The ♭9 is the note that defines Phrygian','The ♭9 rubs against the root, so keep them apart','1 m7b9|b2 maj7|1 m7b9'],
+'m7#5':['link home','iii in a bass line that falls 4, 3, 2','ii','On iii it has the same notes as I with an added 9th','A melody on the natural 5th','4 maj7|3 m7#5|2 m7|1 maj7'],
+m7b5:['away','ii in a minor key, or a darker ii in major','V7♭9','Its ♭5 is the ♭6 of the key and falls a half step','Same notes as the m6 chord a minor 3rd above, so the bass decides','2 m7b5|5 7b9|1 m6'],
+m9b5:['away','A more modern minor ii','V7alt','The natural 9 comes from Locrian ♮2 and softens the chord','That 9th is the major 3rd of the minor key, so use it briefly','2 m9b5|5 7alt|1 m69'],
+m11b5:['away','The safest way to colour a minor ii','V7♭9','The 11th is a whole step above the ♭3 and belongs to the key','','2 m11b5|5 7b9b13|1 m9'],
+dim7:['link pull','A chromatic step up in the bass, or V7♭9 with no root','A half step up','It is a V7♭9 without its root, so all four notes lean','Too symmetrical to rest on: each note could be the root','1 maj7|#1 dim7|2 m7|5 7'],
+dimMaj7:['link','Delaying a final maj7 chord','maj7 on the same root','It is the major triad a half step below, over the home bass','Needs to resolve, or it sounds like a mistake','5 7|1 dimMaj7|1 maj7'],
+'7#5':['pull','V with a rising line','I','The ♯5 climbs a half step to the 3rd of I','A melody on the natural 5th','2 m7|5 7#5|1 maj7'],
+'maj7#5':['link float','The 5th is climbing to the 6th, or a cool modern colour','6 on the same root','It is the major triad a major 3rd up, over the root','A melody on the natural 5th','1 maj7|1 maj7#5|1 6'],
+'9#5':['pull','A dreamy, whole-tone V','I','Every note comes from the whole-tone scale, so it hangs before it lands','A melody on the natural 5th or 13','2 m9|5 9#5|1 maj9'],
+'maj9#5':['float link','A suspended, modern colour','6/9 on the same root','The ♯5 leans up to the 6th while the 9th stays','A melody on the natural 5th','1 maj9|1 maj9#5|1 69'],
+'7#5b9':['pull','A tight V into minor','i','Same notes as 7♭9(♭13): the ♭6 and ♭3 of the minor key','A melody on the natural 5th or 9','2 m7b5|5 7#5b9|1 m9'],
+'7#5#9':['pull','The classic alt shape on guitar','I or i','Its upper notes also make ♭II13, the tritone sub','A melody on the natural 5th or 9','2 m9|5 7#5#9|1 m9']};
+const WORLD=[
+['Blues home','Jazz and blues','The home chord is a dominant 7th. It holds a tritone but does not need to resolve.','1 7|4 7|1 7|1 7','blues'],
+['Dorian vamp','Modal jazz and funk','A minor chord and a major IV7. The natural 6th in IV7 is the Dorian colour.','1 m7|4 7|1 m7|4 7','dorian'],
+['Chords in 4ths','Modal jazz','Slide one shape between neighbouring notes of the mode. The bass on the home note keeps the key clear.','2 m7add11|1 m7add11|2 m7add11|1 m7add11','dorian'],
+['Lydian lift','Film music and fusion','I to a major II. The ♯4 inside II is the Lydian colour.','1 maj7|2 maj|1 maj7|2 maj','lydian'],
+['Mixolydian rock','Rock and folk','♭VII takes the place of V, so the pull is relaxed.','1 maj|b7 maj|4 maj|1 maj','mixolydian'],
+['Constant structure','Post-bop and neo-soul','Keep the chord type and move the root. The matching sound holds it together, not the key.','1 maj7|b3 maj7|b6 maj7|b2 maj7|1 maj7',''],
+['Soul loop','Neo-soul and R&B','IVmaj9 falls to an altered III7, then lands on vi. It never settles on I.','4 maj9|3 7#5#9|6 m9|1 9',''],
+['Manouche minor','Gypsy jazz','m6 chords rest where bebop would use m7.','1 m6|4 m6|5 7b9|1 m6',''],
+['Flamenco cadence','Spain','iv – III – II – I. Home is a major chord on the Phrygian root, and ♭II is the pull. The minor and major 3rd of the scale both appear.','4 min|b3 maj|b2 maj|1 addb9','phrygDom'],
+['Hijaz colours','Middle East (adaptation)','Traditional maqam is melodic. If you add chords, use few: home, ♭II and iv all fit Hijaz in piano tuning.','1 maj|b2 maj|4 min|1 maj','phrygDom'],
+['Drone and colour','South Asia (adaptation)','Raga is heard against a fixed Sa and Pa (1 and 5). Hold those and let the melody carry the change.','1 5|1 sus2|1 sus4|1 5',''],
+['Miyako-bushi 都節 (city melody)','Japan (adaptation)','Every note here is in the scale. The ♭IImaj7 leans down onto the open home chord.','1 sus4|b2 maj7|1 sus4|1 5','miyako'],
+['Ryūkyū 琉球 (Okinawa)','Japan (adaptation)','The scale has no 2nd or 6th, so maj7 and add11 fit and most ii and vi chords do not.','1 maj7|4 5|1 add11|1 maj7','ryukyu'],
+['Mbira cycle','Zimbabwe, Shona (simplified)','Four phrases of three roots. One root steps up in each phrase, then the loop restarts.','1 5|3 5|5 5|1 5|3 5|6 5|1 5|4 5|6 5|2 5|4 5|6 5','']];
 /* state */
 let st={ui:{pal:'bluenote',mode:'auto'},c:{r:7,q:'13',v:'rootless',sh:'all',bs:'r'},sh:{k:0,p:0,pat:'6',sel:1},sb:{k:0,p:2,v:'shell',bpm:110,picks:null,sel:3},sc:{r:2,id:'hirajoshi'},dr:{t:'name',stats:{},best:0},ear:{ex:'int',auto:false,inst:'epiano',stats:{},inc:{int:['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'],chord:['maj7','7','m7','m7b5','dim7','mMaj7'],scale:['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'],prog:['I','IV','V','vi','ii','Imaj7','ii7','V7','vi7','VI7','♭II7'],pp:['C','D','E','F','G','A','B'],deg:['1','2','3','4','5','6','7'],ctx:['1','2','3','4','5','6','7'],mel:['1','2','3','4','5','6','7']},mode:{int:'up',chord:'close',scale:'updown',prog:'jazz',pp:'one',deg:'maj',ctx:'auto',mel:'4'}}};
 try{const s=JSON.parse(localStorage.getItem('changes-v1'));if(s)for(const k in st)Object.assign(st[k],s[k]||{})}catch(e){}
@@ -658,11 +780,44 @@ function rChords(){const s=st.c,c={r:ROOTS[s.r],q:s.q},q=Q[s.q],iv=ivs(c),g=guid
  if(s.sh==='all')mkf=(st_,f)=>{const i=all.find(i=>md(c.r.pc+i.s)===md(OPEN[st_]+f));return i&&iv.some(j=>md(j.s)===md(i.s))?{c:role(c,i),lab:i.t==='1'?'R':i.t}:null};
  else{const p=shapeOf(c,s.sh)||[];mkf=(st_,f)=>{const x=p.find(x=>x.s===st_&&x.f===f);return x?{c:x.c,lab:x.lab}:null}}
  fb($('#cFb'),mkf);
+ rUse();
  const sv=voice(c,'shell',null),rv=voice(c,'rootless',null),nmv=v=>v.up.map(m=>{const i=all.find(i=>md(c.r.pc+i.s)===md(m));return spell(c,i)}).join(' ');
  const invTxt=bi?`<p><b>${name(c)}/${nm(bi.n)}</b>: ${bi.title}. ${bi.k>0?'An inversion keeps the chord\'s function but changes the bass line, so you can walk the bass smoothly between chords.':'A slash chord puts a non-chord tone in the bass, often as a pedal note or a passing bass line.'} ${soundsLike(c,bi)}</p>`:`<p class="note">Choose an inversion or any bass note to make a slash chord such as ${name(c)}/${spell(c,it[2]||it[1]||it[3]||it[0])}.</p>`;
  $('#cInfo').innerHTML=`<div><h3>Guide tones</h3><p>The ${ordT(g.t.t)} (${spell(c,g.t)}) and ${ordT(g.s7.t)} (${spell(c,g.s7)}) define this chord. Change either and it becomes a different quality.</p><p class="note">Shell voicing: ${nm(c.r)} in the bass, ${nmv(sv)} above.<br>Rootless voicing: ${nmv(rv)}.</p></div>
  <div><h3>Bass and inversions</h3>${invTxt}</div>
  <div><h3>Scales that fit</h3><div class="chips">${fitScales(c).map(id=>chip(nm(c.r)+' '+SC[id].n,'','s',`data-act="goscale" data-v="${id}"`)).join('')||'<span class="note">No scale in the library contains every note of this chord.</span>'}</div><p class="note">Usual tensions: ${tens(c)}.</p></div>`}
+
+const useCtx=(q,rpc)=>{const seq=USE[q][5].split('|').map(x=>x.split(' ')),i=seq.findIndex(x=>x[1]===q),key=ROOTS.find(r=>r.pc===md(rpc-I(seq[i][0]).s));const chs=seq.map(x=>mk(key,x)),home=seq.filter(x=>x[0]==='1').pop();return{key,chs,q,minor:!!home&&/b3/.test(Q[home[1]].f)}};
+const jobTag=j=>`<span class="job j-${j}">${JOBS[j][0]}</span>`;
+let ctxC=null;
+function rUse(){const s=st.c,c={r:ROOTS[s.r],q:s.q},u=USE[s.q];ctxC=useCtx(s.q,c.r.pc);
+ $('#cUse').innerHTML=`<div class="row between"><h3 style="margin:0">When to use ${symH(c)}</h3><div class="row" style="gap:6px">${u[0].split(' ').map(jobTag).join('')}</div></div>
+ <dl class="use"><div><dt>Use it for</dt><dd>${u[1]}</dd></div><div><dt>Goes to</dt><dd>${u[2]}</dd></div><div><dt>Why it works</dt><dd>${u[3]}</dd></div>${u[4]?`<div><dt>Watch out</dt><dd>${u[4]}</dd></div>`:''}</dl>
+ <div class="ctxp" id="cCtx">${ctxC.chs.map(x=>`<span class="ctxc${x.q===s.q?' me':''}"><small>${rn(x,ctxC.key)}</small>${symH(x)}</span>`).join('')}</div>
+ <p class="note" style="margin:0 0 10px">Example in ${nm(ctxC.key)} ${ctxC.minor?'minor':'major'}, with this chord in red.</p>
+ <div class="row"><button class="btn pri" data-act="ctxplay">Hear it in context</button><button class="btn" data-act="guide">Chord guide: all ${QL.length}</button></div>`}
+const playDeg=(chs,root,sel)=>playSeq(chs.map(c=>({c,b:2})),84,'close',k=>{document.querySelectorAll('.ctxc.now').forEach(e=>e.classList.remove('now'));const el=root&&root.querySelectorAll(sel)[k];if(el)el.classList.add('now')},()=>false);
+/* chords that can stand on V, tested against a melody note */
+const VPOOL=[['5','7'],['5','9'],['5','13'],['5','7b9'],['5','7#9'],['5','7#5'],['5','7#11'],['5','7alt'],['5','7sus4'],['5','9sus4'],['b2','7'],['b2','9'],['b2','7#11']];
+const MELT=['1','b9','9','#9','3','11','#11','5','b13','13','b7','7'];
+const hasN=(c,p)=>ivs(c).some(i=>md(c.r.pc+i.s)===p);
+/* rubs: the melody is a half step above a chord tone, or a half step below a 4th or a tension */
+const rubN=(c,p)=>{if(hasN(c,p))return null;const v=ivs(c),d=i=>md(p-c.r.pc-i.s);return v.find(i=>d(i)===1)||v.find(i=>d(i)===11&&['4','9','11','13','♯9','♯5','♭13','♭9'].includes(i.t))||null};
+const melRow=(key,k)=>{const V=T(key,I('5')),n=RS(T(V,I(MELT[k]))),ch=VPOOL.map(x=>mk(key,x));return{n,k,fit:ch.filter(c=>hasN(c,n.pc)),rub:ch.filter(c=>rubN(c,n.pc))}};
+const gd={t:'chord',j:'all'};
+function rGuide(){const r=ROOTS[st.c.r],b=$('#guideBody');seg($('#gTabs'),[['chord','By chord'],['mel','By melody note'],['world','Modes and world']],gd.t,'gtab');
+ if(gd.t==='chord'){b.innerHTML=`<div class="seg">${[['all','All']].concat(Object.keys(JOBS).map(j=>[j,JOBS[j][0]])).map(([v,l])=>`<button aria-pressed="${v===gd.j}" data-act="gjob" data-v="${v}">${l}</button>`).join('')}</div>
+ <p class="note" style="margin:10px 0 4px">${gd.j==='all'?`Every chord on ${nm(r)}. Pick a job to narrow the list, then tap a chord to load it.`:JOBS[gd.j][1]}</p>`+GRP.map(([g,ids])=>{const l=ids.filter(q=>gd.j==='all'||USE[q][0].split(' ').includes(gd.j));return l.length?`<h3 class="ggh">${g}</h3><div class="ggrid">${l.map(q=>`<button class="gt" data-act="gpick" data-v="${q}"><span class="gs">${symH({r,q})}</span><span class="gj">${USE[q][0].split(' ').map(jobTag).join('')}</span><span class="gu">${USE[q][1]}</span></button>`).join('')}</div>`:''}).join('')}
+ else if(gd.t==='mel'){const key=ROOTS.find(x=>x.pc===md(r.pc+5)),L=a=>a.map(symH).join('<span class="sepc">, </span>')||'None';
+ b.innerHTML=`<p class="note" style="margin:0 0 10px">${nm(r)}7 is going to ${nm(key)}. Find the melody note, then choose a chord that contains it. "Rubs" means the note grinds a half step against part of the chord. Change the root in Chord lab to see another key.</p><div class="mel">${MELT.map((_,k)=>{const m=melRow(key,k);return`<div class="mr"><b>${nm(m.n)}<small>${DL(MELT[k])}</small></b><p><small>Fits</small>${L(m.fit)}</p><p><small>Rubs</small>${L(m.rub)}</p></div>`}).join('')}</div>`}
+ else b.innerHTML=`<p class="note" style="margin:0 0 10px">These sounds don't depend on a V chord pulling home. Examples start from ${nm(r)}. Entries marked "adaptation" put chords under music that is traditionally melodic, so use them lightly.</p><div class="gloss">${WORLD.map((w,i)=>`<div class="gc" id="wd${i}"><h4>${w[0]}</h4><small class="note">${w[1]}</small><p>${w[2]}</p><div class="gp">${w[3].split('|').map(x=>`<span class="ctxc">${symH(mk(r,x.split(' ')))}</span>`).join('')}</div><div class="row"><button class="btn pri" data-act="wplay" data-v="${i}">Play</button>${w[4]?`<button class="btn" data-act="goscale" data-v="${w[4]}">Scale: ${SC[w[4]].n}</button>`:''}</div></div>`).join('')}</div>`}
+function guideAct(a,v){const d=$('#guide'),shut=()=>{stopAll();if(d.open)d.close?d.close():d.removeAttribute('open')};
+ if(a==='guide'){rGuide();if(d.showModal)d.showModal();else d.setAttribute('open','')}
+ else if(a==='guideclose')shut();else if(a==='gjob'){gd.j=v;rGuide()}else if(a==='gtab'){stopAll();gd.t=v;rGuide();d.scrollTop=0}
+ else if(a==='gpick'){shut();st.c.q=v;st.c.bs='r';rChords();window.scrollTo(0,0);playV(cV)}
+ else if(a==='ctxplay')playDeg(ctxC.chs,$('#cCtx'),'.ctxc');
+ else if(a==='wplay')playDeg(WORLD[+v][3].split('|').map(x=>mk(ROOTS[st.c.r],x.split(' '))),$('#wd'+v),'.ctxc');
+ else if(a==='goscale')shut()}
 
 /* Shells */
 let shSeq=[],shV=[];
@@ -756,6 +911,12 @@ const DR={
  guide:{n:'Guide tones',g(){const q=rnd(['maj7','7','m7','m7b5','6','mMaj7','dim7']),c={r:rr(),q};const ops=[...new Set(pick4(q,['maj7','7','m7','m7b5','6','mMaj7','dim7','m6']).map(x=>{const cc={r:c.r,q:x},g=guide(cc);return spell(cc,g.t)+' & '+spell(cc,g.s7)}))];while(ops.length<4){const cc={r:T(c.r,I(rnd(['2','4','5']))),q},g=guide(cc),t=spell(cc,g.t)+' & '+spell(cc,g.s7);if(!ops.includes(t))ops.push(t)}const g=guide(c);return{q:'What are the 3rd and 7th of',b:name(c),bh:symH(c),...pack(ops,0),e:`The ${g.t.t} is ${spell(c,g.t)} and the ${g.s7.t} is ${spell(c,g.s7)}.`,p:()=>playV(voice(c,'shell',null))}}},
  tri:{n:'Tritone subs',g(){const c={r:rr(),q:'7'},t={r:T(c.r,I('b5')),q:'7'};const ops=[t,{r:T(c.r,I('4')),q:'7'},{r:T(c.r,I('b2')),q:'7'},{r:T(c.r,I('6')),q:'7'}].map(name);return{q:'Tritone substitute for',b:name(c),bh:symH(c),...pack(ops,0),e:`${name(t)}: its guide tones ${gt(t)} are ${gt(c)} respelled.`,p:()=>{playV(voice(c,'shell',null))}}}},
  cs:{n:'Chord–scale',g(){const pairs=[['7alt','altered'],['m7b5','locNat2'],['maj7#11','lydian'],['7#11','lydDom'],['7b9','dimHW'],['dim7','dimWH'],['mMaj7','melMinor'],['m7','dorian'],['maj7#5','lydAug'],['7#5','wholeTone'],['7sus4','mixolydian'],['m6','melMinor']],[q,id]=rnd(pairs),c={r:rr(),q};const pool=[...new Set(pairs.map(p=>p[1]))].filter(x=>(!(FIT[q]||[]).includes(x)&&!(q==='dim7'&&x==='dimHW'))||x===id);const ops=pick4(id,pool);return{q:'Which scale fits',b:name(c),bh:symH(c),...pack(ops.map(x=>nm(c.r)+' '+SC[x].n),0),e:`${nm(c.r)} ${SC[id].n}: ${SC[id].d}`,p:()=>playV(voice(c,'rootless',null))}}}};
+const FITQ=['6','69','add9','m6','m69','madd9','maj7','maj9','maj7#11','maj13','7','9','13','7sus4','9sus4','7b9','7#11','9#11','7alt','13b9','7b9b13','m7','m9','m11','mMaj7','m7b5','dim7','7#5','maj7#5','aug','7#5#9'];
+DR.fit={n:'Which chord fits?',g(){
+ if(Math.random()<.5){const key=rr(),rows=MELT.map((_,k)=>melRow(key,k)).filter(m=>m.fit.length&&m.rub.length>2),m=rnd(rows),a=rnd(m.fit),w=shuf(m.rub).slice(0,3),l=ivLab(a,m.n.pc),x=rubN(w[0],m.n.pc),ii=mk(key,['2','m7']),I1=mk(key,['1','maj7']);
+  return{q:`The melody holds ${nm(m.n)}. Which chord fits`,b:'?',bh:`${symH(ii)} – ? – ${symH(I1)}`,...pack([a,...w].map(name),0),e:`${nm(m.n)} is the ${ordT(l)} of ${name(a)}. In ${name(w[0])} it rubs against ${spell(w[0],x)}, a half step away.`,p:()=>playDeg([ii,a,I1])}}
+ const q=rnd(FITQ),x=useCtx(q,rr().pc),me=x.chs.find(c=>c.q===q),jobs=USE[q][0].split(' '),w=shuf(FITQ.filter(o=>!USE[o][0].split(' ').some(j=>jobs.includes(j)))).slice(0,3);
+ return{q:`You want: ${USE[q][1]}. Which chord fits`,b:'?',bh:x.chs.map(c=>c.q===q?'?':symH(c)).join(' – '),...pack([q,...w].map(o=>name({r:me.r,q:o})),0),e:`${name(me)} (${jobs.map(j=>JOBS[j][0].toLowerCase()).join(' or ')}). ${USE[q][3]}.`,p:()=>playDeg(x.chs)}}};
 let cur=null,ans=false,streak=0;
 function rDrills(){if(!DR[st.dr.t])st.dr.t='name';seg($('#drT'),Object.entries(DR).map(([k,v])=>[k,v.n]),st.dr.t,'drt');if(!cur)newQ();else showQ();rScore()}
 function newQ(){stopAll();cur=DR[st.dr.t].g();ans=false;showQ()}
@@ -879,6 +1040,7 @@ $('#cForm').addEventListener('submit',e=>{e.preventDefault();const r=parseChord(
 $('#sbT').addEventListener('input',e=>{st.sb.bpm=+e.target.value;$('#sbTo').textContent=st.sb.bpm+' bpm';save()});
 document.addEventListener('click',e=>{if(!$('#thPop').hidden&&!e.target.closest('#thPop,.thbtn'))themePop(false);const m=e.target.closest('[data-m]');if(m){const a=ctx();tone(+m.dataset.m,a.currentTime+.01,.7,.4);return}
  if(e.target.closest('select'))return;const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;if(a[0]==='e'){earAct(a,v);save();return}
+ if(['guide','guideclose','gjob','gtab','gpick','ctxplay','wplay','goscale'].includes(a)){guideAct(a,v);if(a!=='goscale'){save();return}}
  switch(a){
  case'theme':themePop($('#thPop').hidden);break;case'pal':st.ui.pal=v;applyTheme();break;case'tmode':st.ui.mode=v;applyTheme();break;
  case'legend':{const d=$('#legend');if(d.showModal)d.showModal();else d.setAttribute('open','');break}case'legclose':$('#legend').close?$('#legend').close():$('#legend').removeAttribute('open');break;
@@ -897,8 +1059,8 @@ document.addEventListener('click',e=>{if(!$('#thPop').hidden&&!e.target.closest(
 document.addEventListener('keydown',e=>{if(!$('#v-ear').classList.contains('on')||e.target.closest('select,input')||!eq)return;if(e.key===' '){e.preventDefault();eq.play()}else if(e.key==='Enter'){e.preventDefault();eNew()}else if(e.key==='Backspace'){e.preventDefault();earAct('eundo')}else if(/^[1-9]$/.test(e.key)&&eq.set[+e.key-1])ePick(eq.set[+e.key-1])});
 document.addEventListener('keydown',e=>{if(!$('#v-drills').classList.contains('on')||e.target.closest('select,input'))return;if(/^[1-4]$/.test(e.key)&&cur&&+e.key<=cur.opts.length)answer(+e.key-1);else if(e.key==='Enter'&&ans){e.preventDefault();newQ()}});
 for(const id of ['#cKb','#shKb','#sbKb','#scKb','#eKb'])kro.observe($(id));for(const id of ['#shGt','#sbGt'])gro.observe($(id));
-window.addEventListener('hashchange',route);buildLegend();setTimeout(()=>loadInst('epiano'),300);applyTheme();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thPop').hidden)themePop(false)});$('#legend').addEventListener('click',e=>{if(e.target.id==='legend')e.target.close()});route();
-window.__t={EX,eSet,ePick,get eq(){return eq},nm,ROOTS,T,I,P,Q,name,ivs,guide,spell,voice,subs,harmonize,guitarLine,SHAPES,mk,PROGS,SHP,rn,SC,shapeOf};
+window.addEventListener('hashchange',route);buildLegend();setTimeout(()=>loadInst('epiano'),300);applyTheme();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thPop').hidden)themePop(false)});$('#legend').addEventListener('click',e=>{if(e.target.id==='legend')e.target.close()});$('#guide').addEventListener('click',e=>{if(e.target.id==='guide')e.target.close()});$('#guide').addEventListener('close',stopAll);route();
+window.__t={USE,WORLD,JOBS,DR,melRow,useCtx,EX,eSet,ePick,get eq(){return eq},nm,ROOTS,T,I,P,Q,name,ivs,guide,spell,voice,subs,harmonize,guitarLine,SHAPES,mk,PROGS,SHP,rn,SC,shapeOf};
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
