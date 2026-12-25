@@ -249,6 +249,7 @@ dialog.leg::backdrop{background:rgba(10,14,40,.55)}
 .mr b{font:700 26px/1.1 'Kalam',cursive}.mr small{display:block;font:500 13px/1.4 'Schibsted Grotesk',sans-serif;color:var(--mut)}
 .mr p{margin:0;font:700 18px/1.5 'Kalam',cursive}
 .sepc{color:var(--mut)}
+.sq{display:block;font-size:clamp(24px,3.6vw,36px);line-height:1.35;margin-bottom:10px}.sq>small{display:block;font:500 14px/1.4 'Schibsted Grotesk',sans-serif;color:var(--mut)}
 @media(max-width:600px){.mr{grid-template-columns:52px minmax(0,1fr)}.mr p:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -909,8 +910,28 @@ const DR={
   const ops=ks.map(x=>lab(x));if(ops.length<4)ops.push(name({r:T(c.r,I('6')),q:'m7'}));const a=lab(k);return{q:'Name the chord. The first note is the bass',b:[it[k],...rest].map(i=>spell(c,i)).join(' '),...pack([a,...ops.filter(x=>x!==a)].slice(0,4),0),e:`${a}: ${INVN[k].toLowerCase()}, ${k===0?'the root':'the '+ordT(it[k].t)} in the bass.`,p:()=>playV(voice(c,'close',null,md(c.r.pc+it[k].s)),1)}}},
  name:{n:'Name the chord',g(){const NQ=['maj7','7','m7','m7b5','dim7','mMaj7','6','m6','7sus4','maj7#5','7#5','add9','madd9','69','add13b5','7b9','9','m9','maj9','majb5'],q=rnd(NQ),c={r:rr(),q};const ops=pick4(q,NQ);return{q:'Which chord is spelled',b:ivs(c).map(i=>spell(c,i)).join(' '),...pack(ops.map(x=>name({r:c.r,q:x})),0),e:`${name(c)} = ${ivs(c).map(i=>i.t).join(' ')}.`,p:()=>playV(voice(c,'close',null),1)}}},
  guide:{n:'Guide tones',g(){const q=rnd(['maj7','7','m7','m7b5','6','mMaj7','dim7']),c={r:rr(),q};const ops=[...new Set(pick4(q,['maj7','7','m7','m7b5','6','mMaj7','dim7','m6']).map(x=>{const cc={r:c.r,q:x},g=guide(cc);return spell(cc,g.t)+' & '+spell(cc,g.s7)}))];while(ops.length<4){const cc={r:T(c.r,I(rnd(['2','4','5']))),q},g=guide(cc),t=spell(cc,g.t)+' & '+spell(cc,g.s7);if(!ops.includes(t))ops.push(t)}const g=guide(c);return{q:'What are the 3rd and 7th of',b:name(c),bh:symH(c),...pack(ops,0),e:`The ${g.t.t} is ${spell(c,g.t)} and the ${g.s7.t} is ${spell(c,g.s7)}.`,p:()=>playV(voice(c,'shell',null))}}},
- tri:{n:'Tritone subs',g(){const c={r:rr(),q:'7'},t={r:T(c.r,I('b5')),q:'7'};const ops=[t,{r:T(c.r,I('4')),q:'7'},{r:T(c.r,I('b2')),q:'7'},{r:T(c.r,I('6')),q:'7'}].map(name);return{q:'Tritone substitute for',b:name(c),bh:symH(c),...pack(ops,0),e:`${name(t)}: its guide tones ${gt(t)} are ${gt(c)} respelled.`,p:()=>{playV(voice(c,'shell',null))}}}},
+ sub:{n:'Substitutions',g:()=>subQ()},
  cs:{n:'Chord–scale',g(){const pairs=[['7alt','altered'],['m7b5','locNat2'],['maj7#11','lydian'],['7#11','lydDom'],['7b9','dimHW'],['dim7','dimWH'],['mMaj7','melMinor'],['m7','dorian'],['maj7#5','lydAug'],['7#5','wholeTone'],['7sus4','mixolydian'],['m6','melMinor']],[q,id]=rnd(pairs),c={r:rr(),q};const pool=[...new Set(pairs.map(p=>p[1]))].filter(x=>(!(FIT[q]||[]).includes(x)&&!(q==='dim7'&&x==='dimHW'))||x===id);const ops=pick4(id,pool);return{q:'Which scale fits',b:name(c),bh:symH(c),...pack(ops.map(x=>nm(c.r)+' '+SC[x].n),0),e:`${nm(c.r)} ${SC[id].n}: ${SC[id].d}`,p:()=>playV(voice(c,'rootless',null))}}}};
+/* Substitutions drill: every glossary move plus every option in the bar menus */
+const SUBKIN=[['Tritone substitution','Chromatic approach','Tritone ii–V','Lady Bird turnaround'],['Passing diminished','Leading-tone °7','Blues ♯IV°7','Diminished for V7♭9'],['Secondary dominants','Dominant chains','Related ii','Coltrane changes','Chromatic approach'],['Backdoor ii–V','Modal interchange','Tritone ii–V'],['Diatonic substitution','Deceptive resolution','Same-note chords'],['Modal interchange','Deceptive resolution','Neapolitan in minor','Chromatic mediants','Same-note chords','Lady Bird turnaround'],['Altered and augmented dominants','Diminished for V7♭9'],['Coltrane changes','Chromatic mediants','Lady Bird turnaround']];
+const BARKIN=[['bvi','pmin','bIII','III'],['alt','aug'],['bd','bdii','ivbd'],['tri','lady','trii','appr'],['sectri','appr','lbs'],['mMaj7','m6','m9'],['dim','ltdim'],['ii','chain']];
+const kin=(K,a,b)=>a===b||K.some(k=>k.includes(a)&&k.includes(b));
+const pcKey=c=>[...new Set(ivs(c).map(i=>md(c.r.pc+i.s)))].sort((a,b)=>a-b).join();
+const line=a=>a.map(symH).join(' – ');
+const inC=(key,t)=>key.pc!==0&&/[A-G][♭♯]?(maj|m)?\d|[A-G][♭♯]|[A-G]°/.test(t)?t+' (Note names here are for the key of C.)':t;
+let decks={};const draw=(k,mk0)=>{if(!decks[k]||!decks[k].length)decks[k]=shuf(mk0());return decks[k].pop()};
+const barAll=()=>{const m={};PROGS.forEach((p,pi)=>{const ch=p.ch.map(x=>mk(ROOTS[0],x));ch.forEach((c,i)=>subs(c,ch[(i+1)%ch.length]).forEach(o=>{if(o.id!=='o'&&o.lab.includes(' → '))(m[o.id]=m[o.id]||[]).push([pi,i])}))});return m};
+function subName(){const S=draw('name',()=>SUBLIB),key=rr(),a=glChords(key,S[2]),b=glChords(key,S[3]),w=shuf(SUBLIB.filter(x=>!kin(SUBKIN,x[0],S[0]))).slice(0,3);
+ return{q:'Name the substitution',b:'?',bh:`<span class="sq"><small>Plain</small>${line(a)}</span><span class="sq"><small>Changed</small>${line(b)}</span>`,...pack([S,...w].map(x=>x[0]),0),e:`${S[0]}. ${inC(key,SUBWHY[S[0]])}`,p:()=>playDeg(b)}}
+function subBlank(){const S=draw('blank',()=>SUBLIB),key=rr(),a=glChords(key,S[2]),b=glChords(key,S[3]),old=a.map(name),ix=b.map((c,i)=>old.includes(name(c))?-1:i).filter(i=>i>=0),i=rnd(ix.length?ix:[0]),c=b[i],used=new Set([pcKey(c)]),n0=name(c);
+ const near=S[0]==='Chromatic mediants'?[3,4,8,9]:[],dia=S[0]==='Diatonic substitution'||S[0]==='Deceptive resolution',okD=x=>!(dia&&((x.q==='m7'&&[2,4,9].includes(md(x.r.pc-key.pc)))||(x.q==='maj7'&&[0,5].includes(md(x.r.pc-key.pc)))))&&!near.includes(md(x.r.pc-key.pc));
+ const alt=c.q==='maj7'?['7','m7']:['m7','m6'].includes(c.q)?['7','maj7']:c.q==='dim7'?['m7','maj7']:['maj7','m7'],pool=[...shuf(alt).slice(0,1).map(q=>({r:c.r,q})),...shuf([1,2,3,4,5,6,7,8,9,10,11]).map(d=>({r:RS(ROOTS.find(r=>r.pc===md(c.r.pc+d))),q:c.q}))],w=[];
+ for(const x of pool){const k=pcKey(x);if(w.length<3&&!used.has(k)&&!(S[0]==='Modal interchange'&&x.r.pc===key.pc)&&(x.r.pc===c.r.pc||okD(x))){used.add(k);w.push(x)}}
+ return{q:`${S[0]}. Which chord is missing`,b:'?',bh:`<span class="sq"><small>Plain</small>${line(a)}</span><span class="sq"><small>Changed</small>${b.map((x,j)=>j===i?'?':symH(x)).join(' – ')}</span>`,...pack([c,...w].map(name),0),e:`${n0}. ${inC(key,SUBWHY[S[0]])}`,p:()=>playDeg(b)}}
+function subBar(){const all=barAll();for(let t=0;t<40;t++){const id=draw('bar',()=>Object.keys(all)),[pi,i]=rnd(all[id]),key=rr(),ch=PROGS[pi].ch.map(x=>mk(key,x)),c=ch[i],nx=ch[(i+1)%ch.length],os=subs(c,nx).filter(o=>o.id!=='o'&&o.lab.includes(' → ')),o=os.find(x=>x.id===id);if(!o)continue;
+ const cat=x=>x.lab.split(' → ')[0],tx=x=>x.ch.map(name).join(' – '),seen=new Set([tx(o)]),w=shuf(os.filter(x=>!kin(BARKIN,x.id,o.id)&&cat(x)!==cat(o))).filter(x=>!seen.has(tx(x))&&seen.add(tx(x))).slice(0,3);if(w.length<3)continue;
+ return{q:`${cat(o)}: what can replace ${name(c)} here`,b:'?',bh:line([c,nx]),...pack([o,...w].map(tx),0),e:o.why,p:()=>playDeg([...o.ch,nx])}}return subName()}
+const subQ=()=>rnd([subName,subBlank,subBar])();
 const FITQ=['6','69','add9','m6','m69','madd9','maj7','maj9','maj7#11','maj13','7','9','13','7sus4','9sus4','7b9','7#11','9#11','7alt','13b9','7b9b13','m7','m9','m11','mMaj7','m7b5','dim7','7#5','maj7#5','aug','7#5#9'];
 DR.fit={n:'Which chord fits?',g(){
  if(Math.random()<.5){const key=rr(),rows=MELT.map((_,k)=>melRow(key,k)).filter(m=>m.fit.length&&m.rub.length>2),m=rnd(rows),a=rnd(m.fit),w=shuf(m.rub).slice(0,3),l=ivLab(a,m.n.pc),x=rubN(w[0],m.n.pc),ii=mk(key,['2','m7']),I1=mk(key,['1','maj7']);
@@ -918,7 +939,7 @@ DR.fit={n:'Which chord fits?',g(){
  const q=rnd(FITQ),x=useCtx(q,rr().pc),me=x.chs.find(c=>c.q===q),jobs=USE[q][0].split(' '),w=shuf(FITQ.filter(o=>!USE[o][0].split(' ').some(j=>jobs.includes(j)))).slice(0,3);
  return{q:`You want: ${USE[q][1]}. Which chord fits`,b:'?',bh:x.chs.map(c=>c.q===q?'?':symH(c)).join(' – '),...pack([q,...w].map(o=>name({r:me.r,q:o})),0),e:`${name(me)} (${jobs.map(j=>JOBS[j][0].toLowerCase()).join(' or ')}). ${USE[q][3]}.`,p:()=>playDeg(x.chs)}}};
 let cur=null,ans=false,streak=0;
-function rDrills(){if(!DR[st.dr.t])st.dr.t='name';seg($('#drT'),Object.entries(DR).map(([k,v])=>[k,v.n]),st.dr.t,'drt');if(!cur)newQ();else showQ();rScore()}
+function rDrills(){if(st.dr.t==='tri')st.dr.t='sub';if(!DR[st.dr.t])st.dr.t='name';seg($('#drT'),Object.entries(DR).map(([k,v])=>[k,v.n]),st.dr.t,'drt');if(!cur)newQ();else showQ();rScore()}
 function newQ(){stopAll();cur=DR[st.dr.t].g();ans=false;showQ()}
 function showQ(){$('#drQ').textContent=cur.q+(cur.b==='♪'?'':':');if(cur.bh)$('#drB').innerHTML=cur.bh;else $('#drB').textContent=cur.b;$('#drO').innerHTML=cur.opts.map((o,i)=>`<button data-act="dra" data-v="${i}"><small style="color:var(--mut);font-weight:500">${i+1}</small>  ${esc(o)}</button>`).join('');$('#drF').textContent='';$('#drPlay').textContent=cur.b==='♪'?'Play again':'Hear it'}
 function answer(i){if(ans)return;ans=true;const ok=i===cur.ans,s=st.dr.stats[st.dr.t]||(st.dr.stats[st.dr.t]={n:0,ok:0});s.n++;if(ok){s.ok++;streak++;st.dr.best=Math.max(st.dr.best,streak)}else streak=0;
@@ -1060,7 +1081,7 @@ document.addEventListener('keydown',e=>{if(!$('#v-ear').classList.contains('on')
 document.addEventListener('keydown',e=>{if(!$('#v-drills').classList.contains('on')||e.target.closest('select,input'))return;if(/^[1-4]$/.test(e.key)&&cur&&+e.key<=cur.opts.length)answer(+e.key-1);else if(e.key==='Enter'&&ans){e.preventDefault();newQ()}});
 for(const id of ['#cKb','#shKb','#sbKb','#scKb','#eKb'])kro.observe($(id));for(const id of ['#shGt','#sbGt'])gro.observe($(id));
 window.addEventListener('hashchange',route);buildLegend();setTimeout(()=>loadInst('epiano'),300);applyTheme();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thPop').hidden)themePop(false)});$('#legend').addEventListener('click',e=>{if(e.target.id==='legend')e.target.close()});$('#guide').addEventListener('click',e=>{if(e.target.id==='guide')e.target.close()});$('#guide').addEventListener('close',stopAll);route();
-window.__t={USE,WORLD,JOBS,DR,melRow,useCtx,EX,eSet,ePick,get eq(){return eq},nm,ROOTS,T,I,P,Q,name,ivs,guide,spell,voice,subs,harmonize,guitarLine,SHAPES,mk,PROGS,SHP,rn,SC,shapeOf};
+window.__t={subName,subBlank,subBar,barAll,SUBLIB,USE,WORLD,JOBS,DR,melRow,useCtx,EX,eSet,ePick,get eq(){return eq},nm,ROOTS,T,I,P,Q,name,ivs,guide,spell,voice,subs,harmonize,guitarLine,SHAPES,mk,PROGS,SHP,rn,SC,shapeOf};
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
